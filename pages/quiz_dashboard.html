@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tableau de bord Testiny - Gérez vos quiz interactifs, créez de nouvelles sessions et suivez les performances">
+    <title>Tableau de bord - Testiny</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  
+  </head>
+<body class="dashboard-body">
+    
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="quiz_dashboard.html" class="logo-link">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                        <circle cx="20" cy="20" r="4" fill="white"/>
+                    </svg>
+                    <span class="logo-text">Testiny</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="desktop-nav-links">
+                    <a href="quiz_dashboard.html" class="nav-link">Tableau de bord</a>
+                    <a href="quiz_creation.html" class="nav-link">Créer un quiz</a>
+                    <a href="quiz_results_analytics.html" class="nav-link">Analytiques</a>
+                </div>
+
+                <!-- User Menu -->
+                <div class="user-menu">
+                    <!-- Notifications -->
+                    <button class="icon-button" aria-label="Notifications">
+                        <iconify-icon icon="mdi:bell-outline" class="icon" ></iconify-icon>
+                        <span class="notification-badge"></span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <div class="user-profile">
+                        <button id="userMenuButton" class="user-avatar-button" aria-label="Menu utilisateur" aria-expanded="false">
+                            <div class="avatar-placeholder">
+                                JD
+                            </div>
+                            <div class="user-info">
+                                <p class="user-name">Jean Dupont</p>
+                                <p class="user-role">Administrateur</p>
+                            </div>
+                            <iconify-icon icon="mdi:chevron-down" class="dropdown-icon" ></iconify-icon>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="userDropdown" class="user-dropdown-menu hidden">
+                            <a href="javascript:void(0)" class="dropdown-item">
+                                <iconify-icon icon="mdi:account-outline" class="dropdown-item-icon" ></iconify-icon>
+                                <span class="dropdown-item-text">Mon profil</span>
+                            </a>
+                            <a href="javascript:void(0)" class="dropdown-item">
+                                <iconify-icon icon="mdi:cog-outline" class="dropdown-item-icon" ></iconify-icon>
+                                <span class="dropdown-item-text">Paramètres</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="admin_login.html" class="dropdown-item">
+                                <iconify-icon icon="mdi:logout" class="dropdown-item-icon" ></iconify-icon>
+                                <span class="dropdown-item-text">Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuButton" class="mobile-menu-toggle" aria-label="Menu mobile">
+                        <iconify-icon icon="mdi:menu" class="mobile-menu-icon" id="menuIcon"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="mobile-nav-links hidden">
+                <div class="mobile-nav-items">
+                    <a href="quiz_dashboard.html" class="mobile-nav-link">Tableau de bord</a>
+                    <a href="quiz_creation.html" class="mobile-nav-link">Créer un quiz</a>
+                    <a href="quiz_results_analytics.html" class="mobile-nav-link">Analytiques</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="welcome-title">Bienvenue, Jean ! 👋</h1>
+            <p class="welcome-text">Gérez vos quiz et suivez les performances de vos participants</p>
+        </div>
+
+        <!-- Metrics Dashboard -->
+        <div class="metrics-dashboard">
+            <!-- Total Quizzes -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-primary-100">
+                        <iconify-icon icon="mdi:cube-outline" class="metric-icon" ></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change">+12%</span>
+                </div>
+                <h3 class="metric-value">24</h3>
+                <p class="metric-label">Quiz créés</p>
+            </div>
+
+            <!-- Active Sessions -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-accent-100">
+                        <iconify-icon icon="mdi:lightning-bolt-outline" class="metric-icon" ></iconify-icon>
+                    </div>
+                    <div class="live-indicator">
+                        <span class="status-indicator status-online"></span>
+                        <span class="live-text">En direct</span>
+                    </div>
+                </div>
+                <h3 class="metric-value">3</h3>
+                <p class="metric-label">Sessions actives</p>
+            </div>
+
+            <!-- Total Participants -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-success-100">
+                        <iconify-icon icon="mdi:account-group-outline" class="metric-icon" ></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change">+28%</span>
+                </div>
+                <h3 class="metric-value">1,247</h3>
+                <p class="metric-label">Participants totaux</p>
+            </div>
+
+            <!-- Engagement Rate -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-error-100">
+                        <iconify-icon icon="mdi:chart-line" class="metric-icon" ></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change">+5%</span>
+                </div>
+                <h3 class="metric-value">87%</h3>
+                <p class="metric-label">Taux d'engagement</p>
+            </div>
+        </div>
+
+        <!-- Toolbar Section -->
+        <div class="toolbar-section">
+            <div class="toolbar-container">
+                <!-- Search and Filters -->
+                <div class="search-filters-group">
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Rechercher un quiz..."
+                            class="input search-input"
+                            aria-label="Rechercher un quiz"
+                        >
+                        <iconify-icon icon="mdi:magnify" class="search-icon" ></iconify-icon>
+                    </div>
+
+                    <!-- Filter Button -->
+                    <button id="filterButton" class="filter-button">
+                        <iconify-icon icon="mdi:filter-outline" class="filter-icon" ></iconify-icon>
+                        <span>Filtres</span>
+                        <span id="filterCount" class="filter-count">2</span>
+                    </button>
+
+                    <!-- Sort Dropdown -->
+                    <div class="sort-dropdown-wrapper">
+                        <button id="sortButton" class="sort-button">
+                            <iconify-icon icon="mdi:sort" class="sort-icon" ></iconify-icon>
+                            <span id="sortLabel">Trier par</span>
+                            <iconify-icon icon="mdi:chevron-down" class="dropdown-arrow-icon" ></iconify-icon>
+                        </button>
+
+                        <!-- Sort Dropdown Menu -->
+                        <div id="sortDropdown" class="sort-dropdown-menu hidden">
+                            <button class="sort-option" data-sort="date-desc">
+                                <span class="sort-option-text">Plus récent</span>
+                            </button>
+                            <button class="sort-option" data-sort="date-asc">
+                                <span class="sort-option-text">Plus ancien</span>
+                            </button>
+                            <button class="sort-option" data-sort="name-asc">
+                                <span class="sort-option-text">Nom (A-Z)</span>
+                            </button>
+                            <button class="sort-option" data-sort="participants-desc">
+                                <span class="sort-option-text">Plus de participants</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create New Quiz Button -->
+                <a href="quiz_creation.html" class="btn btn-primary create-quiz-button">
+                    <iconify-icon icon="mdi:plus-circle-outline" class="create-quiz-icon" ></iconify-icon>
+                    <span>Créer un quiz</span>
+                </a>
+            </div>
+
+            <!-- Filter Panel (Hidden by default) -->
+            <div id="filterPanel" class="filter-panel hidden">
+                <div class="filter-options-group">
+                    <!-- Subject Filter -->
+                    <div class="filter-option">
+                        <label for="subjectFilter" class="filter-label">Matière</label>
+                        <select class="input filter-select" id="subjectFilter">
+                            <option value="">Toutes les matières</option>
+                            <option value="mathematics">Mathématiques</option>
+                            <option value="sciences">Sciences</option>
+                            <option value="history">Histoire</option>
+                            <option value="languages">Langues</option>
+                            <option value="geography">Géographie</option>
+                        </select>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="filter-option">
+                        <label for="statusFilter" class="filter-label">Statut</label>
+                        <select class="input filter-select" id="statusFilter">
+                            <option value="">Tous les statuts</option>
+                            <option value="active">Actif</option>
+                            <option value="draft">Brouillon</option>
+                            <option value="archived">Archivé</option>
+                        </select>
+                    </div>
+
+                    <!-- Date Range Filter -->
+                    <div class="filter-option">
+                        <label for="dateFilter" class="filter-label">Période</label>
+                        <select class="input filter-select" id="dateFilter">
+                            <option value="">Toutes les dates</option>
+                            <option value="today">Aujourd'hui</option>
+                            <option value="week">Cette semaine</option>
+                            <option value="month">Ce mois</option>
+                            <option value="year">Cette année</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filter Actions -->
+                <div class="filter-actions">
+                    <button id="applyFilters" class="btn btn-primary">Appliquer les filtres</button>
+                    <button id="resetFilters" class="btn btn-ghost reset-filters-button">
+                        <iconify-icon icon="mdi:filter-remove-outline" class="reset-icon" ></iconify-icon>
+                        <span>Réinitialiser</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Library Table (Desktop) -->
+        <div class="quiz-library-section">
+            <div class="table-responsive">
+                <table class="quiz-table">
+                    <thead class="table-header">
+                        <tr>
+                            <th class="table-header-cell">Titre du quiz</th>
+                            <th class="table-header-cell">Matière</th>
+                            <th class="table-header-cell">Date de création</th>
+                            <th class="table-header-cell">Participants</th>
+                            <th class="table-header-cell">Dernière utilisation</th>
+                            <th class="table-header-cell">Statut</th>
+                            <th class="table-header-cell">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quizTableBody" class="table-body">
+                        <!-- Quiz Row 1 -->
+                        <tr class="table-row">
+                            <td class="table-cell-quiz-title">
+                                <div class="quiz-title-content">
+                                    <div class="quiz-icon-wrapper bg-primary-100">
+                                        <iconify-icon icon="mdi:cube-outline" class="quiz-icon" ></iconify-icon>
+                                    </div>
+                                    <div class="quiz-text-info">
+                                        <p class="quiz-name">Algèbre linéaire - Niveau 1</p>
+                                        <p class="quiz-questions-count">15 questions</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-subject">
+                                <span class="badge badge-primary">Mathématiques</span>
+                            </td>
+                            <td class="table-cell-date">28 nov. 2025</td>
+                            <td class="table-cell-participants">
+                                <div class="participants-info">
+                                    <iconify-icon icon="mdi:account-group-outline" class="participants-icon" ></iconify-icon>
+                                    <span class="participants-count">142</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-last-used">Il y a 2 heures</td>
+                            <td class="table-cell-status">
+                                <div class="quiz-status">
+                                    <span class="status-indicator status-online"></span>
+                                    <span class="status-text">Actif</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-actions">
+                                <div class="quiz-actions-group">
+                                    <button class="icon-button" title="Modifier" aria-label="Modifier le quiz">
+                                        <iconify-icon icon="mdi:pencil-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="icon-button" title="Dupliquer" aria-label="Dupliquer le quiz">
+                                        <iconify-icon icon="mdi:content-copy" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="launch-quiz-btn icon-button" title="Lancer" aria-label="Lancer le quiz" data-quiz-title="Algèbre linéaire - Niveau 1">
+                                        <iconify-icon icon="mdi:play-circle-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="delete-quiz-btn icon-button" title="Supprimer" aria-label="Supprimer le quiz" data-quiz-title="Algèbre linéaire - Niveau 1">
+                                        <iconify-icon icon="mdi:delete-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Quiz Row 2 -->
+                        <tr class="table-row">
+                            <td class="table-cell-quiz-title">
+                                <div class="quiz-title-content">
+                                    <div class="quiz-icon-wrapper bg-success-100">
+                                        <iconify-icon icon="mdi:flask-outline" class="quiz-icon" ></iconify-icon>
+                                    </div>
+                                    <div class="quiz-text-info">
+                                        <p class="quiz-name">Chimie organique - Bases</p>
+                                        <p class="quiz-questions-count">20 questions</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-subject">
+                                <span class="badge badge-success">Sciences</span>
+                            </td>
+                            <td class="table-cell-date">25 nov. 2025</td>
+                            <td class="table-cell-participants">
+                                <div class="participants-info">
+                                    <iconify-icon icon="mdi:account-group-outline" class="participants-icon" ></iconify-icon>
+                                    <span class="participants-count">89</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-last-used">Hier</td>
+                            <td class="table-cell-status">
+                                <div class="quiz-status">
+                                    <span class="status-indicator status-online"></span>
+                                    <span class="status-text">Actif</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-actions">
+                                <div class="quiz-actions-group">
+                                    <button class="icon-button" title="Modifier" aria-label="Modifier le quiz">
+                                        <iconify-icon icon="mdi:pencil-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="icon-button" title="Dupliquer" aria-label="Dupliquer le quiz">
+                                        <iconify-icon icon="mdi:content-copy" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="launch-quiz-btn icon-button" title="Lancer" aria-label="Lancer le quiz" data-quiz-title="Chimie organique - Bases">
+                                        <iconify-icon icon="mdi:play-circle-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="delete-quiz-btn icon-button" title="Supprimer" aria-label="Supprimer le quiz" data-quiz-title="Chimie organique - Bases">
+                                        <iconify-icon icon="mdi:delete-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Quiz Row 3 -->
+                        <tr class="table-row">
+                            <td class="table-cell-quiz-title">
+                                <div class="quiz-title-content">
+                                    <div class="quiz-icon-wrapper bg-accent-100">
+                                        <iconify-icon icon="mdi:book-open-outline" class="quiz-icon" ></iconify-icon>
+                                    </div>
+                                    <div class="quiz-text-info">
+                                        <p class="quiz-name">Révolution française</p>
+                                        <p class="quiz-questions-count">12 questions</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-subject">
+                                <span class="badge badge-warning">Histoire</span>
+                            </td>
+                            <td class="table-cell-date">20 nov. 2025</td>
+                            <td class="table-cell-participants">
+                                <div class="participants-info">
+                                    <iconify-icon icon="mdi:account-group-outline" class="participants-icon" ></iconify-icon>
+                                    <span class="participants-count">67</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-last-used">Il y a 3 jours</td>
+                            <td class="table-cell-status">
+                                <div class="quiz-status">
+                                    <span class="status-indicator status-warning"></span>
+                                    <span class="status-text">Brouillon</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-actions">
+                                <div class="quiz-actions-group">
+                                    <button class="icon-button" title="Modifier" aria-label="Modifier le quiz">
+                                        <iconify-icon icon="mdi:pencil-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="icon-button" title="Dupliquer" aria-label="Dupliquer le quiz">
+                                        <iconify-icon icon="mdi:content-copy" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="launch-quiz-btn icon-button" title="Lancer" aria-label="Lancer le quiz" data-quiz-title="Révolution française">
+                                        <iconify-icon icon="mdi:play-circle-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="delete-quiz-btn icon-button" title="Supprimer" aria-label="Supprimer le quiz" data-quiz-title="Révolution française">
+                                        <iconify-icon icon="mdi:delete-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Quiz Row 4 -->
+                        <tr class="table-row">
+                            <td class="table-cell-quiz-title">
+                                <div class="quiz-title-content">
+                                    <div class="quiz-icon-wrapper bg-error-100">
+                                        <iconify-icon icon="mdi:map-marker-outline" class="quiz-icon" ></iconify-icon>
+                                    </div>
+                                    <div class="quiz-text-info">
+                                        <p class="quiz-name">Capitales européennes</p>
+                                        <p class="quiz-questions-count">25 questions</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-subject">
+                                <span class="badge badge-error">Géographie</span>
+                            </td>
+                            <td class="table-cell-date">15 nov. 2025</td>
+                            <td class="table-cell-participants">
+                                <div class="participants-info">
+                                    <iconify-icon icon="mdi:account-group-outline" class="participants-icon" ></iconify-icon>
+                                    <span class="participants-count">203</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-last-used">Il y a 1 semaine</td>
+                            <td class="table-cell-status">
+                                <div class="quiz-status">
+                                    <span class="status-indicator status-online"></span>
+                                    <span class="status-text">Actif</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-actions">
+                                <div class="quiz-actions-group">
+                                    <button class="icon-button" title="Modifier" aria-label="Modifier le quiz">
+                                        <iconify-icon icon="mdi:pencil-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="icon-button" title="Dupliquer" aria-label="Dupliquer le quiz">
+                                        <iconify-icon icon="mdi:content-copy" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="launch-quiz-btn icon-button" title="Lancer" aria-label="Lancer le quiz" data-quiz-title="Capitales européennes">
+                                        <iconify-icon icon="mdi:play-circle-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="delete-quiz-btn icon-button" title="Supprimer" aria-label="Supprimer le quiz" data-quiz-title="Capitales européennes">
+                                        <iconify-icon icon="mdi:delete-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Quiz Row 5 -->
+                        <tr class="table-row">
+                            <td class="table-cell-quiz-title">
+                                <div class="quiz-title-content">
+                                    <div class="quiz-icon-wrapper" style="background-color: #E0E7FF;">
+                                        <iconify-icon icon="mdi:web" class="quiz-icon" ></iconify-icon>
+                                    </div>
+                                    <div class="quiz-text-info">
+                                        <p class="quiz-name">Vocabulaire anglais B2</p>
+                                        <p class="quiz-questions-count">30 questions</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-subject">
+                                <span class="badge" style="background-color: #E0E7FF; color: #4338CA;">Langues</span>
+                            </td>
+                            <td class="table-cell-date">10 nov. 2025</td>
+                            <td class="table-cell-participants">
+                                <div class="participants-info">
+                                    <iconify-icon icon="mdi:account-group-outline" class="participants-icon" ></iconify-icon>
+                                    <span class="participants-count">156</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-last-used">Il y a 2 semaines</td>
+                            <td class="table-cell-status">
+                                <div class="quiz-status">
+                                    <span class="status-indicator status-offline"></span>
+                                    <span class="status-text">Archivé</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-actions">
+                                <div class="quiz-actions-group">
+                                    <button class="icon-button" title="Modifier" aria-label="Modifier le quiz">
+                                        <iconify-icon icon="mdi:pencil-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="icon-button" title="Dupliquer" aria-label="Dupliquer le quiz">
+                                        <iconify-icon icon="mdi:content-copy" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="launch-quiz-btn icon-button" title="Lancer" aria-label="Lancer le quiz" data-quiz-title="Vocabulaire anglais B2">
+                                        <iconify-icon icon="mdi:play-circle-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                    <button class="delete-quiz-btn icon-button" title="Supprimer" aria-label="Supprimer le quiz" data-quiz-title="Vocabulaire anglais B2">
+                                        <iconify-icon icon="mdi:delete-outline" class="action-icon" ></iconify-icon>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <p class="pagination-text">Affichage de <span class="pagination-current-range">1-5</span> sur <span class="pagination-total-items">24</span> quiz</p>
+                <div class="pagination-controls">
+                    <button class="pagination-button" disabled aria-label="Page précédente">
+                        <iconify-icon icon="mdi:chevron-left" class="pagination-icon" ></iconify-icon>
+                    </button>
+                    <button class="pagination-button active">1</button>
+                    <button class="pagination-button">2</button>
+                    <button class="pagination-button">3</button>
+                    <button class="pagination-button" aria-label="Page suivante">
+                        <iconify-icon icon="mdi:chevron-right" class="pagination-icon" ></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Cards (Mobile/Tablet) -->
+        <div id="quizCards" class="quiz-cards-mobile-section">
+            <!-- Quiz Card 1 -->
+            <div class="quiz-card-mobile">
+                <div class="quiz-card-header">
+                    <div class="quiz-icon-wrapper bg-primary-100">
+                        <iconify-icon icon="mdi:cube-outline" class="quiz-icon" ></iconify-icon>
+                    </div>
+                    <div class="quiz-title-info">
+                        <h3 class="quiz-name">Algèbre linéaire - Niveau 1</h3>
+                        <div class="quiz-meta-info">
+                            <span class="badge badge-primary text-xs">Mathématiques</span>
+                            <span class="quiz-questions-count">15 questions</span>
+                        </div>
+                    </div>
+                    <div class="quiz-status-indicator">
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                </div>
+
+                <div class="quiz-card-details">
+                    <div class="detail-item">
+                        <p class="detail-label">Participants</p>
+                        <p class="detail-value">142</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Dernière utilisation</p>
+                        <p class="detail-value">Il y a 2h</p>
+                    </div>
+                </div>
+
+                <div class="quiz-card-actions">
+                    <button class="btn btn-primary launch-button">
+                        <iconify-icon icon="mdi:play-circle-outline" class="launch-icon" ></iconify-icon>
+                        Lancer
+                    </button>
+                    <button class="icon-button more-options-button" aria-label="Plus d'options">
+                        <iconify-icon icon="mdi:dots-vertical" class="more-options-icon" ></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Card 2 -->
+            <div class="quiz-card-mobile">
+                <div class="quiz-card-header">
+                    <div class="quiz-icon-wrapper bg-success-100">
+                        <iconify-icon icon="mdi:flask-outline" class="quiz-icon" ></iconify-icon>
+                    </div>
+                    <div class="quiz-title-info">
+                        <h3 class="quiz-name">Chimie organique - Bases</h3>
+                        <div class="quiz-meta-info">
+                            <span class="badge badge-success text-xs">Sciences</span>
+                            <span class="quiz-questions-count">20 questions</span>
+                        </div>
+                    </div>
+                    <div class="quiz-status-indicator">
+                        <span class="status-indicator status-online"></span>
+                    </div>
+                </div>
+
+                <div class="quiz-card-details">
+                    <div class="detail-item">
+                        <p class="detail-label">Participants</p>
+                        <p class="detail-value">89</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Dernière utilisation</p>
+                        <p class="detail-value">Hier</p>
+                    </div>
+                </div>
+
+                <div class="quiz-card-actions">
+                    <button class="btn btn-primary launch-button">
+                        <iconify-icon icon="mdi:play-circle-outline" class="launch-icon" ></iconify-icon>
+                        Lancer
+                    </button>
+                    <button class="icon-button more-options-button" aria-label="Plus d'options">
+                        <iconify-icon icon="mdi:dots-vertical" class="more-options-icon" ></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Card 3 -->
+            <div class="quiz-card-mobile">
+                <div class="quiz-card-header">
+                    <div class="quiz-icon-wrapper bg-accent-100">
+                        <iconify-icon icon="mdi:book-open-outline" class="quiz-icon" ></iconify-icon>
+                    </div>
+                    <div class="quiz-title-info">
+                        <h3 class="quiz-name">Révolution française</h3>
+                        <div class="quiz-meta-info">
+                            <span class="badge badge-warning text-xs">Histoire</span>
+                            <span class="quiz-questions-count">12 questions</span>
+                        </div>
+                    </div>
+                    <div class="quiz-status-indicator">
+                        <span class="status-indicator status-warning"></span>
+                    </div>
+                </div>
+
+                <div class="quiz-card-details">
+                    <div class="detail-item">
+                        <p class="detail-label">Participants</p>
+                        <p class="detail-value">67</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Dernière utilisation</p>
+                        <p class="detail-value">Il y a 3 jours</p>
+                    </div>
+                </div>
+
+                <div class="quiz-card-actions">
+                    <button class="btn btn-primary launch-button">
+                        <iconify-icon icon="mdi:play-circle-outline" class="launch-icon" ></iconify-icon>
+                        Lancer
+                    </button>
+                    <button class="icon-button more-options-button" aria-label="Plus d'options">
+                        <iconify-icon icon="mdi:dots-vertical" class="more-options-icon" ></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Chatbot Assistant (Floating) -->
+    <button id="aiChatbotButton" class="ai-chatbot-button">
+        <iconify-icon icon="mdi:robot-outline" class="ai-chatbot-icon" ></iconify-icon>
+        <span class="notification-badge"></span>
+    </button>
+
+    <!-- AI Chatbot Panel -->
+    <div id="aiChatbotPanel" class="ai-chatbot-panel hidden">
+        <div class="ai-chatbot-header">
+            <div class="ai-chatbot-info">
+                <div class="ai-chatbot-icon-wrapper">
+                    <iconify-icon icon="mdi:robot-outline" class="ai-chatbot-header-icon" ></iconify-icon>
+                </div>
+                <div class="ai-chatbot-text-info">
+                    <h4 class="ai-chatbot-title">Assistant IA</h4>
+                    <p class="ai-chatbot-status">
+                        <span class="status-indicator status-online"></span>
+                        En ligne
+                    </p>
+                </div>
+            </div>
+            <button id="closeChatbot" class="ai-chatbot-close-button">
+                <iconify-icon icon="mdi:close" class="ai-chatbot-close-icon" ></iconify-icon>
+            </button>
+        </div>
+
+        <div id="chatMessages" class="ai-chat-messages">
+            <!-- AI Welcome Message -->
+            <div class="ai-message-bubble">
+                <div class="ai-avatar-wrapper">
+                    <iconify-icon icon="mdi:robot-outline" class="ai-avatar" ></iconify-icon>
+                </div>
+                <div class="ai-message-content">
+                    <div class="ai-message-text">
+                        <p class="ai-message-paragraph">Bonjour ! Je suis votre assistant IA. Je peux vous aider à créer des questions de quiz, suggérer des sujets ou répondre à vos questions. Comment puis-je vous aider aujourd'hui ?</p>
+                    </div>
+                    <p class="message-timestamp">Il y a quelques instants</p>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="ai-quick-suggestions">
+                <button class="ai-suggestion-button">
+                    Générer des questions
+                </button>
+                <button class="ai-suggestion-button">
+                    Suggérer un sujet
+                </button>
+                <button class="ai-suggestion-button">
+                    Aide sur les quiz
+                </button>
+            </div>
+        </div>
+
+        <div class="ai-chat-input-area">
+            <div class="chat-input-wrapper">
+                <input 
+                    type="text" 
+                    placeholder="Posez votre question..."
+                    class="input chat-input-field"
+                    id="chatInput"
+                >
+                <button class="send-message-button" aria-label="Envoyer">
+                    <iconify-icon icon="mdi:send" class="send-message-icon" ></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p class="copyright-text">© 2025 Testiny. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="javascript:void(0)" class="footer-link">Politique de confidentialité</a>
+                    <a href="javascript:void(0)" class="footer-link">Conditions d'utilisation</a>
+                    <a href="javascript:void(0)" class="footer-link">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User Menu Dropdown
+        const userMenuButton = document.getElementById('userMenuButton');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userMenuButton.addEventListener('click', function() {
+            userDropdown.classList.toggle('hidden');
+            const isExpanded = !userDropdown.classList.contains('hidden');
+            userMenuButton.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!userMenuButton.contains(event.target) && !userDropdown.contains(event.target)) {
+                userDropdown.classList.add('hidden');
+                userMenuButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.src = 'https://api.iconify.design/mdi:menu.svg?color=%2364748B';
+                menuIcon.alt = 'Menu';
+            } else {
+                menuIcon.src = 'https://api.iconify.design/mdi:close.svg?color=%2364748B';
+                menuIcon.alt = 'Fermer';
+            }
+        });
+
+        // Filter Panel Toggle
+        const filterButton = document.getElementById('filterButton');
+        const filterPanel = document.getElementById('filterPanel');
+        const filterCount = document.getElementById('filterCount');
+
+        filterButton.addEventListener('click', function() {
+            filterPanel.classList.toggle('hidden');
+        });
+
+        // Apply Filters
+        document.getElementById('applyFilters').addEventListener('click', function() {
+            const subject = document.getElementById('subjectFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            const date = document.getElementById('dateFilter').value;
+            
+            let activeFilters = 0;
+            if (subject) activeFilters++;
+            if (status) activeFilters++;
+            if (date) activeFilters++;
+
+            if (activeFilters > 0) {
+                filterCount.textContent = activeFilters;
+                filterCount.classList.remove('hidden');
+            } else {
+                filterCount.classList.add('hidden');
+            }
+
+            // Simulate filter application
+            console.log('Filters applied:', { subject, status, date });
+        });
+
+        // Reset Filters
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('subjectFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('dateFilter').value = '';
+            filterCount.classList.add('hidden');
+        });
+
+        // Sort Dropdown
+        const sortButton = document.getElementById('sortButton');
+        const sortDropdown = document.getElementById('sortDropdown');
+        const sortLabel = document.getElementById('sortLabel');
+
+        sortButton.addEventListener('click', function() {
+            sortDropdown.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.sort-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const sortType = this.dataset.sort;
+                sortLabel.textContent = this.textContent.trim();
+                sortDropdown.classList.add('hidden');
+                console.log('Sort by:', sortType);
+            });
+        });
+
+        // Close sort dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!sortButton.contains(event.target) && !sortDropdown.contains(event.target)) {
+                sortDropdown.classList.add('hidden');
+            }
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            console.log('Searching for:', searchTerm);
+            // Implement search logic here
+        });
+
+        // AI Chatbot
+        const aiChatbotButton = document.getElementById('aiChatbotButton');
+        const aiChatbotPanel = document.getElementById('aiChatbotPanel');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        aiChatbotButton.addEventListener('click', function() {
+            aiChatbotPanel.classList.toggle('hidden');
+        });
+
+        closeChatbot.addEventListener('click', function() {
+            aiChatbotPanel.classList.add('hidden');
+        });
+
+        // Send message on Enter key
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim() !== '') {
+                sendMessage(this.value);
+                this.value = '';
+            }
+        });
+
+        function sendMessage(message) {
+            // Add user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'flex items-start gap-3 justify-end';
+            userMessageDiv.innerHTML = `
+                <div class="flex-1 text-right">
+                    <div class="bg-primary text-white rounded-lg p-3 inline-block">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                    <p class="text-xs text-text-secondary mt-1">À l'instant</p>
+                </div>
+                <div class="w-8 h-8 bg-secondary-200 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm font-semibold text-text-primary">JD</span>
+                </div>
+            `;
+            chatMessages.appendChild(userMessageDiv);
+
+            // Simulate AI response
+            setTimeout(() => {
+                const aiMessageDiv = document.createElement('div');
+                aiMessageDiv.className = 'flex items-start gap-3';
+                aiMessageDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="mdi:robot-outline" class="w-4 h-4"></iconify-icon>
+                    </div>
+                    <div class="flex-1">
+                        <div class="bg-secondary-50 rounded-lg p-3">
+                            <p class="text-sm text-text-primary">Je comprends votre demande. Laissez-moi vous aider avec cela...</p>
+                        </div>
+                        <p class="text-xs text-text-secondary mt-1">À l'instant</p>
+                    </div>
+                `;
+                chatMessages.appendChild(aiMessageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Quick suggestion buttons
+        document.querySelectorAll('#chatMessages button').forEach(button => {
+            button.addEventListener('click', function() {
+                sendMessage(this.textContent);
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

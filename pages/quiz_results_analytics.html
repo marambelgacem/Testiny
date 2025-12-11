@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analyse détaillée des résultats de quiz - Testiny">
+    <title>Analyse des Résultats - Testiny</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  
+  </head>
+<body class="dashboard-body">
+    
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="quiz_dashboard.html" class="logo-link">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                        <circle cx="20" cy="20" r="4" fill="white"/>
+                    </svg>
+                    <span class="logo-text">Testiny</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="desktop-nav-links">
+                    <a href="quiz_dashboard.html" class="nav-link">Tableau de bord</a>
+                    <a href="quiz_creation.html" class="nav-link">Créer un Quiz</a>
+                    <a href="quiz_results_analytics.html" class="nav-link">Analyses</a>
+                    <button class="icon-button">
+                        <iconify-icon icon="mdi:account-circle-outline" class="icon"></iconify-icon>
+                        <span>Admin</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <iconify-icon icon="mdi:menu" class="mobile-menu-icon"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="mobile-nav-links hidden">
+                <div class="mobile-nav-items">
+                    <a href="quiz_dashboard.html" class="mobile-nav-link">Tableau de bord</a>
+                    <a href="quiz_creation.html" class="mobile-nav-link">Créer un Quiz</a>
+                    <a href="quiz_results_analytics.html" class="mobile-nav-link">Analyses</a>
+                    <button class="mobile-nav-link btn-ghost">
+                        <iconify-icon icon="mdi:account-circle-outline" class="icon"></iconify-icon>
+                        <span>Admin</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Page Header -->
+        <div class="analytics-header-section">
+            <div class="analytics-header-details">
+                <div>
+                    <h1 class="analytics-title">Analyse des Résultats</h1>
+                    <p class="analytics-quiz-title">Quiz: Histoire de France - Révolution Française</p>
+                    <p class="analytics-session-date">Session du 05/12/2025 à 14:30</p>
+                </div>
+                <div class="analytics-export-buttons">
+                    <button class="btn btn-outline btn-with-icon">
+                        <iconify-icon icon="mdi:file-pdf-box" class="icon"></iconify-icon>
+                        <span>Exporter PDF</span>
+                    </button>
+                    <button class="btn btn-outline btn-with-icon">
+                        <iconify-icon icon="mdi:file-excel" class="icon"></iconify-icon>
+                        <span>Exporter CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="analytics-filter-controls">
+                <div class="filter-options-group">
+                    <div class="form-group">
+                        <label for="periodFilter" class="form-label">Période</label>
+                        <select id="periodFilter" class="input">
+                            <option value="today">Aujourd'hui</option>
+                            <option value="week">Cette semaine</option>
+                            <option value="month">Ce mois</option>
+                            <option value="all" selected>Toutes les sessions</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupFilter" class="form-label">Groupe</label>
+                        <select id="groupFilter" class="input">
+                            <option value="all" selected>Tous les participants</option>
+                            <option value="class-a">Classe A</option>
+                            <option value="class-b">Classe B</option>
+                            <option value="advanced">Niveau avancé</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryFilter" class="form-label">Catégorie</label>
+                        <select id="categoryFilter" class="input">
+                            <option value="all" selected>Toutes les questions</option>
+                            <option value="dates">Dates importantes</option>
+                            <option value="personnages">Personnages historiques</option>
+                            <option value="evenements">Événements majeurs</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-ghost btn-with-icon">
+                            <iconify-icon icon="mdi:filter-remove-outline" class="icon"></iconify-icon>
+                            <span>Réinitialiser</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Performance Metrics -->
+        <div class="metrics-dashboard">
+            <!-- Total Participants -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-primary-100">
+                        <iconify-icon icon="mdi:account-group-outline" class="metric-icon text-primary"></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change text-success">+12%</span>
+                </div>
+                <h3 class="metric-value">156</h3>
+                <p class="metric-label">Participants totaux</p>
+                <div class="metric-trend">
+                    <iconify-icon icon="mdi:arrow-top-right" class="w-4 h-4 text-success"></iconify-icon>
+                    <span class="text-xs text-secondary">vs session précédente</span>
+                </div>
+            </div>
+
+            <!-- Average Score -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-accent-100">
+                        <iconify-icon icon="mdi:star-outline" class="metric-icon text-accent"></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change text-warning">78%</span>
+                </div>
+                <h3 class="metric-value">15.6/20</h3>
+                <p class="metric-label">Score moyen</p>
+                <div class="metric-trend">
+                    <iconify-icon icon="mdi:trending-up" class="w-4 h-4 text-warning"></iconify-icon>
+                    <span class="text-xs text-secondary">Médiane: 16/20</span>
+                </div>
+            </div>
+
+            <!-- Completion Rate -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-success-100">
+                        <iconify-icon icon="mdi:check-circle-outline" class="metric-icon text-success"></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change text-success">Excellent</span>
+                </div>
+                <h3 class="metric-value">94%</h3>
+                <p class="metric-label">Taux de complétion</p>
+                <div class="metric-trend">
+                    <iconify-icon icon="mdi:chart-line-variant" class="w-4 h-4 text-success"></iconify-icon>
+                    <span class="text-xs text-secondary">147/156 terminés</span>
+                </div>
+            </div>
+
+            <!-- Average Time -->
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon-wrapper bg-secondary-100">
+                        <iconify-icon icon="mdi:clock-outline" class="metric-icon text-secondary"></iconify-icon>
+                    </div>
+                    <span class="metric-percentage-change text-secondary">Optimal</span>
+                </div>
+                <h3 class="metric-value">12:34</h3>
+                <p class="metric-label">Temps moyen</p>
+                <div class="metric-trend">
+                    <iconify-icon icon="mdi:timer-outline" class="w-4 h-4 text-secondary"></iconify-icon>
+                    <span class="text-xs text-secondary">Min: 8:12 | Max: 18:45</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="analytics-charts-grid">
+            
+            <!-- Score Distribution Chart -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Distribution des Scores</h2>
+                    <button class="icon-button">
+                        <iconify-icon icon="mdi:information-outline" class="icon"></iconify-icon>
+                    </button>
+                </div>
+                <div class="chart-container">
+                    <svg class="w-full h-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+                        <!-- Y-axis -->
+                        <line x1="40" y1="20" x2="40" y2="220" stroke="var(--color-secondary-200)" stroke-width="2"/>
+                        <!-- X-axis -->
+                        <line x1="40" y1="220" x2="380" y2="220" stroke="var(--color-secondary-200)" stroke-width="2"/>
+                        
+                        <!-- Y-axis labels -->
+                        <text x="25" y="25" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">40</text>
+                        <text x="25" y="75" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">30</text>
+                        <text x="25" y="125" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">20</text>
+                        <text x="25" y="175" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">10</text>
+                        <text x="25" y="225" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">0</text>
+                        
+                        <!-- Bars -->
+                        <rect x="60" y="180" width="30" height="40" fill="#DBEAFE" rx="4"/>
+                        <rect x="100" y="160" width="30" height="60" fill="#BFDBFE" rx="4"/>
+                        <rect x="140" y="120" width="30" height="100" fill="#93C5FD" rx="4"/>
+                        <rect x="180" y="80" width="30" height="140" fill="#60A5FA" rx="4"/>
+                        <rect x="220" y="40" width="30" height="180" fill="#3B82F6" rx="4"/>
+                        <rect x="260" y="60" width="30" height="160" fill="#2563EB" rx="4"/>
+                        <rect x="300" y="100" width="30" height="120" fill="#1D4ED8" rx="4"/>
+                        <rect x="340" y="140" width="30" height="80" fill="#1E40AF" rx="4"/>
+                        
+                        <!-- X-axis labels -->
+                        <text x="75" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">0-5</text>
+                        <text x="115" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">6-8</text>
+                        <text x="155" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">9-11</text>
+                        <text x="195" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">12-14</text>
+                        <text x="235" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">15-17</text>
+                        <text x="275" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">18-19</text>
+                        <text x="315" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">20</text>
+                        <text x="355" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Absent</text>
+                    </svg>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-color-box bg-primary-100"></div>
+                        <span class="legend-text">Participants</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engagement Over Time Chart -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h2 class="card-title">Engagement par Question</h2>
+                    <button class="icon-button">
+                        <iconify-icon icon="mdi:information-outline" class="icon"></iconify-icon>
+                    </button>
+                </div>
+                <div class="chart-container">
+                    <svg class="w-full h-full" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+                        <!-- Y-axis -->
+                        <line x1="40" y1="20" x2="40" y2="220" stroke="var(--color-secondary-200)" stroke-width="2"/>
+                        <!-- X-axis -->
+                        <line x1="40" y1="220" x2="380" y2="220" stroke="var(--color-secondary-200)" stroke-width="2"/>
+                        
+                        <!-- Y-axis labels -->
+                        <text x="25" y="25" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">100%</text>
+                        <text x="25" y="75" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">75%</text>
+                        <text x="25" y="125" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">50%</text>
+                        <text x="25" y="175" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">25%</text>
+                        <text x="25" y="225" font-size="10" fill="var(--color-text-secondary)" text-anchor="end">0%</text>
+                        
+                        <!-- Line chart -->
+                        <polyline points="60,40 90,50 120,45 150,60 180,55 210,70 240,65 270,80 300,75 330,90 360,85" 
+                                  fill="none" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        
+                        <!-- Data points -->
+                        <circle cx="60" cy="40" r="4" fill="var(--color-accent)"/>
+                        <circle cx="90" cy="50" r="4" fill="var(--color-accent)"/>
+                        <circle cx="120" cy="45" r="4" fill="var(--color-accent)"/>
+                        <circle cx="150" cy="60" r="4" fill="var(--color-accent)"/>
+                        <circle cx="180" cy="55" r="4" fill="var(--color-accent)"/>
+                        <circle cx="210" cy="70" r="4" fill="var(--color-accent)"/>
+                        <circle cx="240" cy="65" r="4" fill="var(--color-accent)"/>
+                        <circle cx="270" cy="80" r="4" fill="var(--color-accent)"/>
+                        <circle cx="300" cy="75" r="4" fill="var(--color-accent)"/>
+                        <circle cx="330" cy="90" r="4" fill="var(--color-accent)"/>
+                        <circle cx="360" cy="85" r="4" fill="var(--color-accent)"/>
+                        
+                        <!-- X-axis labels -->
+                        <text x="60" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Q1</text>
+                        <text x="120" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Q3</text>
+                        <text x="180" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Q5</text>
+                        <text x="240" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Q7</text>
+                        <text x="300" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Q9</text>
+                        <text x="360" y="240" font-size="10" fill="var(--color-text-secondary)" text-anchor="middle">Q11</text>
+                    </svg>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-color-box bg-accent-100"></div>
+                        <span class="legend-text">Taux de réponse</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Analysis Section -->
+        <div class="question-analysis-section">
+            <div class="section-header">
+                <h2 class="section-title">Analyse par Question</h2>
+                <div class="sort-dropdown-wrapper">
+                    <button class="btn btn-secondary btn-with-icon sort-button">
+                        <iconify-icon icon="mdi:sort" class="icon"></iconify-icon>
+                        <span>Trier</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Cards -->
+            <div class="question-cards-grid">
+                
+                <!-- Question 1 -->
+                <div class="card question-analysis-card">
+                    <div class="question-summary-header">
+                        <div class="question-title-group">
+                            <span class="question-number-tag">Question 1</span>
+                            <h3 class="question-text">Quelle année marque le début de la Révolution Française ?</h3>
+                        </div>
+                        <span class="badge badge-success">Facile</span>
+                    </div>
+                    <div class="question-stats-grid">
+                        <div class="stat-item">
+                            <p class="stat-value">92%</p>
+                            <p class="stat-label">Réponses correctes</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">8.2s</p>
+                            <p class="stat-label">Temps moyen</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">156</p>
+                            <p class="stat-label">Réponses totales</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">A</p>
+                            <p class="stat-label">Réponse correcte</p>
+                        </div>
+                    </div>
+                    <div class="answer-distribution-chart">
+                        <div class="answer-bar-group">
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">A. 1789</span>
+                                <span class="answer-percentage">92%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-primary" style="width: 92%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">B. 1792</span>
+                                <span class="answer-percentage">5%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 5%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">C. 1799</span>
+                                <span class="answer-percentage">2%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 2%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">D. 1804</span>
+                                <span class="answer-percentage">1%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 1%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="card question-analysis-card">
+                    <div class="question-summary-header">
+                        <div class="question-title-group">
+                            <span class="question-number-tag">Question 2</span>
+                            <h3 class="question-text">Qui était le roi de France au début de la Révolution ?</h3>
+                        </div>
+                        <span class="badge badge-warning">Moyen</span>
+                    </div>
+                    <div class="question-stats-grid">
+                        <div class="stat-item">
+                            <p class="stat-value">68%</p>
+                            <p class="stat-label">Réponses correctes</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">12.5s</p>
+                            <p class="stat-label">Temps moyen</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">154</p>
+                            <p class="stat-label">Réponses totales</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">C</p>
+                            <p class="stat-label">Réponse correcte</p>
+                        </div>
+                    </div>
+                    <div class="answer-distribution-chart">
+                        <div class="answer-bar-group">
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">A. Louis XIV</span>
+                                <span class="answer-percentage">15%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 15%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">B. Louis XV</span>
+                                <span class="answer-percentage">12%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 12%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">C. Louis XVI</span>
+                                <span class="answer-percentage">68%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-primary" style="width: 68%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">D. Napoléon</span>
+                                <span class="answer-percentage">5%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 5%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="card question-analysis-card">
+                    <div class="question-summary-header">
+                        <div class="question-title-group">
+                            <span class="question-number-tag">Question 3</span>
+                            <h3 class="question-text">Quel événement symbolise la prise du pouvoir par le peuple ?</h3>
+                        </div>
+                        <span class="badge badge-error">Difficile</span>
+                    </div>
+                    <div class="question-stats-grid">
+                        <div class="stat-item">
+                            <p class="stat-value">45%</p>
+                            <p class="stat-label">Réponses correctes</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">18.7s</p>
+                            <p class="stat-label">Temps moyen</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">152</p>
+                            <p class="stat-label">Réponses totales</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">B</p>
+                            <p class="stat-label">Réponse correcte</p>
+                        </div>
+                    </div>
+                    <div class="answer-distribution-chart">
+                        <div class="answer-bar-group">
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">A. États généraux</span>
+                                <span class="answer-percentage">28%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 28%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">B. Prise Bastille</span>
+                                <span class="answer-percentage">45%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-primary" style="width: 45%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">C. Serment Jeu Paume</span>
+                                <span class="answer-percentage">18%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 18%;"></div>
+                            </div>
+                            <div class="answer-label-percentage">
+                                <span class="answer-label">D. Terreur</span>
+                                <span class="answer-percentage">9%</span>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar progress-bar-secondary" style="width: 9%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="btn btn-outline btn-with-icon">
+                    Afficher plus de questions
+                    <iconify-icon icon="mdi:chevron-down" class="icon"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Participant Performance Table -->
+        <div class="participant-performance-section">
+            <div class="section-header">
+                <h2 class="section-title">Performance des Participants</h2>
+                <div class="search-export-group">
+                    <div class="search-bar">
+                        <input 
+                            type="text" 
+                            placeholder="Rechercher un participant..." 
+                            class="input search-input"
+                            id="participantSearch"
+                        >
+                        <iconify-icon icon="mdi:magnify" class="search-icon"></iconify-icon>
+                    </div>
+                    <button class="btn btn-outline btn-with-icon">
+                        <iconify-icon icon="mdi:export" class="icon"></iconify-icon>
+                        <span>Exporter</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="table-responsive desktop-table">
+                <table class="quiz-table">
+                    <thead class="table-header">
+                        <tr>
+                            <th class="table-header-cell">
+                                <button class="table-sort-button">
+                                    Rang
+                                    <iconify-icon icon="mdi:chevron-down" class="icon"></iconify-icon>
+                                </button>
+                            </th>
+                            <th class="table-header-cell">
+                                <button class="table-sort-button">
+                                    Participant
+                                    <iconify-icon icon="mdi:chevron-down" class="icon"></iconify-icon>
+                                </button>
+                            </th>
+                            <th class="table-header-cell">
+                                <button class="table-sort-button">
+                                    Score
+                                    <iconify-icon icon="mdi:chevron-down" class="icon"></iconify-icon>
+                                </button>
+                            </th>
+                            <th class="table-header-cell">
+                                <button class="table-sort-button">
+                                    Temps
+                                    <iconify-icon icon="mdi:chevron-down" class="icon"></iconify-icon>
+                                </button>
+                            </th>
+                            <th class="table-header-cell">Réponses</th>
+                            <th class="table-header-cell">Statut</th>
+                            <th class="table-header-cell">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-body">
+                        <tr class="table-row">
+                            <td class="table-cell-rank">
+                                <div class="rank-display">
+                                    <img src="https://images.unsplash.com/photo-1699817586346-db5c09972b8d" alt="Trophée" class="rank-icon">
+                                    <span class="rank-number">1</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-participant-info">
+                                <div class="participant-profile">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1a5df2297-1763292384104.png" alt="Photo de profil de Sophie Martin" class="participant-avatar" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                    <div class="participant-text-info">
+                                        <p class="participant-name">Sophie Martin</p>
+                                        <p class="participant-email">sophie.martin@exemple.fr</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-score">
+                                <div class="score-display">
+                                    <span class="score-value">19/20</span>
+                                    <span class="score-percentage">(95%)</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-time">
+                                <span class="time-value">09:45</span>
+                            </td>
+                            <td class="table-cell-answers">
+                                <div class="answers-ratio">
+                                    <span class="correct-answers">19</span>
+                                    <span>/</span>
+                                    <span class="incorrect-answers">1</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-status">
+                                <span class="badge badge-success">Terminé</span>
+                            </td>
+                            <td class="table-cell-actions">
+                                <button class="icon-button view-details-button">
+                                    <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="table-row">
+                            <td class="table-cell-rank">
+                                <div class="rank-display">
+                                    <img src="https://images.unsplash.com/photo-1727169705122-bdeae9440375" alt="Médaille" class="rank-icon">
+                                    <span class="rank-number">2</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-participant-info">
+                                <div class="participant-profile">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1dc64ab65-1763293842844.png" alt="Photo de profil de Thomas Dubois" class="participant-avatar" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                    <div class="participant-text-info">
+                                        <p class="participant-name">Thomas Dubois</p>
+                                        <p class="participant-email">thomas.dubois@exemple.fr</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-score">
+                                <div class="score-display">
+                                    <span class="score-value">18/20</span>
+                                    <span class="score-percentage">(90%)</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-time">
+                                <span class="time-value">10:12</span>
+                            </td>
+                            <td class="table-cell-answers">
+                                <div class="answers-ratio">
+                                    <span class="correct-answers">18</span>
+                                    <span>/</span>
+                                    <span class="incorrect-answers">2</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-status">
+                                <span class="badge badge-success">Terminé</span>
+                            </td>
+                            <td class="table-cell-actions">
+                                <button class="icon-button view-details-button">
+                                    <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="table-row">
+                            <td class="table-cell-rank">
+                                <span class="rank-number">3</span>
+                            </td>
+                            <td class="table-cell-participant-info">
+                                <div class="participant-profile">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_16ffe2d9e-1763296688681.png" alt="Photo de profil de Marie Leroy" class="participant-avatar" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                    <div class="participant-text-info">
+                                        <p class="participant-name">Marie Leroy</p>
+                                        <p class="participant-email">marie.leroy@exemple.fr</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-score">
+                                <div class="score-display">
+                                    <span class="score-value">17/20</span>
+                                    <span class="score-percentage">(85%)</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-time">
+                                <span class="time-value">11:28</span>
+                            </td>
+                            <td class="table-cell-answers">
+                                <div class="answers-ratio">
+                                    <span class="correct-answers">17</span>
+                                    <span>/</span>
+                                    <span class="incorrect-answers">3</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-status">
+                                <span class="badge badge-success">Terminé</span>
+                            </td>
+                            <td class="table-cell-actions">
+                                <button class="icon-button view-details-button">
+                                    <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="table-row">
+                            <td class="table-cell-rank">
+                                <span class="rank-number">4</span>
+                            </td>
+                            <td class="table-cell-participant-info">
+                                <div class="participant-profile">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1ae0f3431-1763296290027.png" alt="Photo de profil de Lucas Bernard" class="participant-avatar" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                    <div class="participant-text-info">
+                                        <p class="participant-name">Lucas Bernard</p>
+                                        <p class="participant-email">lucas.bernard@exemple.fr</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-score">
+                                <div class="score-display">
+                                    <span class="score-value">15/20</span>
+                                    <span class="score-percentage">(75%)</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-time">
+                                <span class="time-value">13:45</span>
+                            </td>
+                            <td class="table-cell-answers">
+                                <div class="answers-ratio">
+                                    <span class="correct-answers">15</span>
+                                    <span>/</span>
+                                    <span class="incorrect-answers">5</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-status">
+                                <span class="badge badge-success">Terminé</span>
+                            </td>
+                            <td class="table-cell-actions">
+                                <button class="icon-button view-details-button">
+                                    <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="table-row">
+                            <td class="table-cell-rank">
+                                <span class="rank-number">5</span>
+                            </td>
+                            <td class="table-cell-participant-info">
+                                <div class="participant-profile">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1fb51d60f-1763296874603.png" alt="Photo de profil de Emma Petit" class="participant-avatar" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                    <div class="participant-text-info">
+                                        <p class="participant-name">Emma Petit</p>
+                                        <p class="participant-email">emma.petit@exemple.fr</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="table-cell-score">
+                                <div class="score-display">
+                                    <span class="score-value">14/20</span>
+                                    <span class="score-percentage">(70%)</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-time">
+                                <span class="time-value">14:52</span>
+                            </td>
+                            <td class="table-cell-answers">
+                                <div class="answers-ratio">
+                                    <span class="correct-answers">14</span>
+                                    <span>/</span>
+                                    <span class="incorrect-answers">6</span>
+                                </div>
+                            </td>
+                            <td class="table-cell-status">
+                                <span class="badge badge-success">Terminé</span>
+                            </td>
+                            <td class="table-cell-actions">
+                                <button class="icon-button view-details-button">
+                                    <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="participant-cards-mobile-section">
+                <div class="card participant-card-mobile">
+                    <div class="participant-header">
+                        <div class="participant-info-group">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1a5df2297-1763292384104.png" alt="Photo de profil de Sophie Martin" class="participant-avatar-mobile" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div>
+                                <p class="participant-name-mobile">Sophie Martin</p>
+                                <p class="participant-rank-mobile">Rang #1</p>
+                            </div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1699817586346-db5c09972b8d" alt="Trophée" class="rank-icon-mobile">
+                    </div>
+                    <div class="participant-stats-mobile">
+                        <div class="stat-item-mobile">
+                            <p class="stat-label-mobile">Score</p>
+                            <p class="stat-value-mobile">19/20</p>
+                        </div>
+                        <div class="stat-item-mobile">
+                            <p class="stat-label-mobile">Temps</p>
+                            <p class="stat-value-mobile">09:45</p>
+                        </div>
+                    </div>
+                    <div class="participant-actions-mobile">
+                        <span class="badge badge-success">Terminé</span>
+                        <button class="icon-button view-details-button">
+                            <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card participant-card-mobile">
+                    <div class="participant-header">
+                        <div class="participant-info-group">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1dc64ab65-1763293842844.png" alt="Photo de profil de Thomas Dubois" class="participant-avatar-mobile" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div class="participant-text-mobile">
+                                <p class="participant-name-mobile">Thomas Dubois</p>
+                                <p class="participant-rank-mobile">Rang #2</p>
+                            </div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1727169705122-bdeae9440375" alt="Médaille" class="rank-icon-mobile">
+                    </div>
+                    <div class="participant-stats-mobile">
+                        <div class="stat-item-mobile">
+                            <p class="stat-label-mobile">Score</p>
+                            <p class="stat-value-mobile">18/20</p>
+                        </div>
+                        <div class="stat-item-mobile">
+                            <p class="stat-label-mobile">Temps</p>
+                            <p class="stat-value-mobile">10:12</p>
+                        </div>
+                    </div>
+                    <div class="participant-actions-mobile">
+                        <span class="badge badge-success">Terminé</span>
+                        <button class="icon-button view-details-button">
+                            <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card participant-card-mobile">
+                    <div class="participant-header">
+                        <div class="participant-info-group">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_16ffe2d9e-1763296688681.png" alt="Photo de profil de Marie Leroy" class="participant-avatar-mobile" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div class="participant-text-mobile">
+                                <p class="participant-name-mobile">Marie Leroy</p>
+                                <p class="participant-rank-mobile">Rang #3</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="participant-stats-mobile">
+                        <div class="stat-item-mobile">
+                            <p class="stat-label-mobile">Score</p>
+                            <p class="stat-value-mobile">17/20</p>
+                        </div>
+                        <div class="stat-item-mobile">
+                            <p class="stat-label-mobile">Temps</p>
+                            <p class="stat-value-mobile">11:28</p>
+                        </div>
+                    </div>
+                    <div class="participant-actions-mobile">
+                        <span class="badge badge-success">Terminé</span>
+                        <button class="icon-button view-details-button">
+                            <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <p class="pagination-text">Affichage de <span class="pagination-current-range">1 à 5</span> sur <span class="pagination-total-items">156</span> participants</p>
+                <div class="pagination-controls">
+                    <button class="pagination-button" disabled>
+                        <iconify-icon icon="mdi:chevron-left" class="pagination-icon"></iconify-icon>
+                    </button>
+                    <button class="pagination-button active">1</button>
+                    <button class="pagination-button">2</button>
+                    <button class="pagination-button">3</button>
+                    <span class="pagination-ellipsis">...</span>
+                    <button class="pagination-button">32</button>
+                    <button class="pagination-button">
+                        <iconify-icon icon="mdi:chevron-right" class="pagination-icon"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison & Insights Section -->
+        <div class="comparison-insights-section">
+            
+            <!-- Session Comparison -->
+            <div class="card session-comparison-card">
+                <div class="card-header">
+                    <h2 class="card-title">Comparaison des Sessions</h2>
+                    <button class="icon-button">
+                        <iconify-icon icon="mdi:information-outline" class="icon"></iconify-icon>
+                    </button>
+                </div>
+                <div class="session-comparison-grid">
+                    <div class="comparison-item">
+                        <div class="comparison-score">
+                            <p class="comparison-label">Session actuelle</p>
+                            <p class="comparison-value">15.6/20</p>
+                        </div>
+                        <div class="comparison-meta">
+                            <p class="comparison-date">05/12/2025</p>
+                            <span class="badge badge-primary">Actuelle</span>
+                        </div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-score">
+                            <p class="comparison-label">Session précédente</p>
+                            <p class="comparison-value">14.2/20</p>
+                        </div>
+                        <div class="comparison-meta">
+                            <p class="comparison-date">28/11/2025</p>
+                            <div class="comparison-trend trend-positive">
+                                <iconify-icon icon="mdi:arrow-top-right" class="trend-icon"></iconify-icon>
+                                <span class="trend-percentage">+9.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-score">
+                            <p class="comparison-label">Moyenne générale</p>
+                            <p class="comparison-value">14.8/20</p>
+                        </div>
+                        <div class="comparison-meta">
+                            <p class="comparison-date">Toutes sessions</p>
+                            <div class="comparison-trend trend-positive">
+                                <iconify-icon icon="mdi:arrow-top-right" class="trend-icon"></iconify-icon>
+                                <span class="trend-percentage">+5.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Insights -->
+            <div class="card learning-insights-card">
+                <div class="card-header">
+                    <h2 class="card-title">Insights Pédagogiques</h2>
+                    <button class="icon-button">
+                        <iconify-icon icon="mdi:information-outline" class="icon"></iconify-icon>
+                    </button>
+                </div>
+                <div class="learning-insights-grid">
+                    <div class="insight-item">
+                        <iconify-icon icon="mdi:thumb-up-outline" class="insight-icon text-success"></iconify-icon>
+                        <div class="insight-text">
+                            <h3 class="insight-title">Points forts</h3>
+                            <p class="insight-description">Excellente maîtrise des dates historiques clés (92% de réussite)</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <iconify-icon icon="mdi:thumb-down-outline" class="insight-icon text-error"></iconify-icon>
+                        <div class="insight-text">
+                            <h3 class="insight-title">À améliorer</h3>
+                            <p class="insight-description">Difficulté sur les événements symboliques (45% de réussite) - Révision recommandée</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <iconify-icon icon="mdi:chart-line-variant" class="insight-icon text-primary"></iconify-icon>
+                        <div class="insight-text">
+                            <h3 class="insight-title">Tendance positive</h3>
+                            <p class="insight-description">Amélioration de 9.8% par rapport à la session précédente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons-group">
+            <button class="btn btn-primary btn-with-icon">
+                <iconify-icon icon="mdi:restart" class="icon"></iconify-icon>
+                <span>Relancer ce Quiz</span>
+            </button>
+            <button class="btn btn-outline btn-with-icon">
+                <iconify-icon icon="mdi:view-dashboard-outline" class="icon"></iconify-icon>
+                <span>Retour au Tableau de Bord</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p class="copyright-text">© 2025 Testiny. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="javascript:void(0)" class="footer-link">Politique de confidentialité</a>
+                    <a href="javascript:void(0)" class="footer-link">Conditions d'utilisation</a>
+                    <a href="javascript:void(0)" class="footer-link">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('iconify-icon');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('icon', 'mdi:menu');
+            } else {
+                icon.setAttribute('icon', 'mdi:close');
+            }
+        });
+
+        // Filter functionality
+        const periodFilter = document.getElementById('periodFilter');
+        const groupFilter = document.getElementById('groupFilter');
+        const categoryFilter = document.getElementById('categoryFilter');
+
+        [periodFilter, groupFilter, categoryFilter].forEach(filter => {
+            filter.addEventListener('change', function() {
+                console.log('Filter changed:', this.id, this.value);
+                // In a real application, this would trigger data refresh
+            });
+        });
+
+        // Search functionality
+        const participantSearch = document.getElementById('participantSearch');
+        participantSearch.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            console.log('Searching for:', searchTerm);
+            // In a real application, this would filter the participant table
+        });
+
+        // Export functionality
+        const exportButtons = document.querySelectorAll('.analytics-export-buttons .btn');
+        exportButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const exportType = this.textContent.includes('PDF') ? 'PDF' : 'CSV';
+                console.log('Exporting as:', exportType);
+                // In a real application, this would trigger file download
+                alert(`Export ${exportType} en cours... Cette fonctionnalité sera disponible prochainement.`);
+            });
+        });
+
+        // View details functionality
+        const viewButtons = document.querySelectorAll('.view-details-button');
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                console.log('Viewing participant details');
+                // In a real application, this would open a modal or navigate to detail page
+                alert('Détails du participant - Cette fonctionnalité sera disponible prochainement.');
+            });
+        });
+
+        // Simulate real-time data updates
+        function simulateDataUpdate() {
+            // In a real application, this would use WebSocket for real-time updates
+            console.log('Checking for data updates...');
+        }
+
+        // Check for updates every 30 seconds
+        setInterval(simulateDataUpdate, 30000);
+
+        // Initialize tooltips (example, assuming you have a tooltip library or custom implementation)
+        const infoButtons = document.querySelectorAll('.icon-button iconify-icon[icon="mdi:information-outline"]');
+        infoButtons.forEach(icon => {
+            const button = icon.closest('button');
+            if (button) {
+                button.addEventListener('mouseenter', function() {
+                    console.log('Showing tooltip for information icon');
+                    // Example: display a tooltip near the button
+                });
+                button.addEventListener('mouseleave', function() {
+                    console.log('Hiding tooltip');
+                    // Example: hide the tooltip
+                });
+            }
+        });
+
+        // Smooth scroll for mobile navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

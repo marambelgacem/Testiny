@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testiny - Interactive Quiz Platform</title>
+    <meta http-equiv="refresh" content="0; URL='pages/quiz_dashboard.html'" />
+    <link rel="stylesheet" href="css/styles.css">
+    
+  </head>
+<body>
+    <div class="redirect-container">
+        <div class="logo">🎯 Testiny</div>
+        <div class="loading-spinner"></div>
+        <div class="redirect-message">
+            Welcome to Testiny!<br>
+            Redirecting to Quiz Dashboard...
+        </div>
+        <div class="countdown" id="countdown">3</div>
+    </div>
+
+    <script>
+        // Countdown and redirect functionality
+        let countdownValue = 3;
+        const countdownElement = document.getElementById('countdown');
+        
+        const countdownInterval = setInterval(() => {
+            countdownValue--;
+            countdownElement.textContent = countdownValue;
+            
+            if (countdownValue <= 0) {
+                clearInterval(countdownInterval);
+                // Redirect to quiz dashboard as the main entry point
+                window.location.href = 'pages/quiz_dashboard.html';
+            }
+        }, 1000);
+        
+        // Alternative immediate redirect (uncomment if needed)
+        // setTimeout(() => {
+        //     window.location.href = 'pages/quiz_dashboard.html';
+        // }, 3000);
+    </script>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>

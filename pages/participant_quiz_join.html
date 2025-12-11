@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rejoignez un quiz interactif en direct - Testiny">
+    <title>Rejoindre un Quiz - Testiny</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  
+  </head>
+<body class="participant-join-body">
+    
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="quiz_dashboard.html" class="logo-link">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                        <circle cx="20" cy="20" r="4" fill="white"/>
+                    </svg>
+                    <span class="logo-text">Testiny</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="desktop-nav-links">
+                    <a href="administrator_registration.html" class="nav-link">S'inscrire Admin</a>
+                    <a href="admin_login.html" class="btn btn-primary">Connexion Admin</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <iconify-icon icon="mdi:menu" class="mobile-menu-icon" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-nav-links hidden">
+                <a href="administrator_registration.html" class="mobile-nav-link">S'inscrire Admin</a>
+                <a href="admin_login.html" class="btn btn-primary mobile-nav-button">Connexion Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="participant-join-grid">
+            
+            <!-- Left Column - Hero Content -->
+            <div class="hero-section">
+                <div class="hero-text-content">
+                    <div class="live-session-badge">
+                        <span class="status-indicator status-online"></span>
+                        <span class="badge-text">Session en direct</span>
+                    </div>
+                    
+                    <h1 class="hero-main-title">
+                        Rejoignez un quiz interactif
+                    </h1>
+                    <p class="hero-sub-description">
+                        Entrez le code du quiz pour participer à une session d'apprentissage interactive en temps réel avec vos camarades.
+                    </p>
+                </div>
+
+                <!-- Feature Highlights -->
+                <div class="feature-cards-grid">
+                    <div class="feature-highlight-card">
+                        <div class="feature-card-icon-wrapper">
+                            <iconify-icon icon="mdi:clock-fast" class="feature-card-icon"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Réponses en temps réel</h3>
+                            <p class="feature-card-description">Participez instantanément</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-highlight-card">
+                        <div class="feature-card-icon-wrapper">
+                            <iconify-icon icon="mdi:trophy-award" class="feature-card-icon"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Classement en direct</h3>
+                            <p class="feature-card-description">Suivez votre progression</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-highlight-card">
+                        <div class="feature-card-icon-wrapper">
+                            <iconify-icon icon="mdi:lightbulb-on-outline" class="feature-card-icon"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Feedback instantané</h3>
+                            <p class="feature-card-description">Résultats immédiats</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-highlight-card">
+                        <div class="feature-card-icon-wrapper">
+                            <iconify-icon icon="mdi:devices" class="feature-card-icon"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Multi-appareils</h3>
+                            <p class="feature-card-description">Mobile, tablette, PC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Display -->
+                <div class="stats-display">
+                    <div class="stat-item">
+                        <div class="stat-value">15K+</div>
+                        <div class="stat-label">Participants actifs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2.5K+</div>
+                        <div class="stat-label">Quiz en direct</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Taux de satisfaction</div>
+                    </div>
+                </div>
+
+                <!-- Illustration -->
+                <div class="hero-illustration-wrapper">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_19a79a65c-1764669718395.png" 
+                         alt="Étudiants participant à un quiz interactif en groupe" 
+                         class="hero-illustration"
+                         loading="lazy"
+                         onerror="this.src='https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                </div>
+            </div>
+
+            <!-- Right Column - Join Form -->
+            <div class="join-form-section">
+                <div class="join-quiz-card card">
+                    <!-- Form Header -->
+                    <div class="form-header-group">
+                        <div class="form-icon-circle">
+                            <iconify-icon icon="mdi:quiz" class="form-header-icon"></iconify-icon>
+                        </div>
+                        <h2 class="form-header-title">Rejoindre un quiz</h2>
+                        <p class="form-header-description">Entrez le code fourni par votre enseignant</p>
+                    </div>
+
+                    <!-- Connection Status -->
+                    <div id="connectionStatus" class="connection-status-message hidden">
+                        <div class="connection-status-info">
+                            <div id="statusIndicator" class="status-indicator status-online"></div>
+                            <div class="status-text-details">
+                                <p id="statusText" class="status-main-text"></p>
+                                <p id="statusSubtext" class="status-sub-text"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Info Display (Hidden by default) -->
+                    <div id="quizInfoDisplay" class="quiz-details-panel hidden">
+                        <div class="quiz-details-content">
+                            <div class="quiz-details-icon-wrapper">
+                                <iconify-icon icon="mdi:information-outline" class="quiz-details-icon"></iconify-icon>
+                            </div>
+                            <div class="quiz-details-text-wrapper">
+                                <h3 id="quizTitle" class="quiz-details-title">Titre du Quiz</h3>
+                                <div class="quiz-details-meta">
+                                    <iconify-icon icon="mdi:account-outline" class="meta-icon"></iconify-icon>
+                                    <span id="quizHost" class="meta-text">Nom de l'enseignant</span>
+                                </div>
+                                <div class="quiz-details-stats-row">
+                                    <div class="stat-item-small">
+                                        <iconify-icon icon="mdi:account-group-outline" class="meta-icon"></iconify-icon>
+                                        <span id="participantCount" class="meta-text">0</span> participants
+                                    </div>
+                                    <div class="stat-item-small">
+                                        <iconify-icon icon="mdi:help-rhombus-outline" class="meta-icon"></iconify-icon>
+                                        <span id="questionCount" class="meta-text">0</span> questions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Join Form -->
+                    <form id="joinQuizForm" class="join-form-layout" novalidate>
+                        
+                        <!-- Quiz Code Input -->
+                        <div class="form-group">
+                            <label for="quizCode" class="form-label">
+                                Code du quiz <span class="required-asterisk">*</span>
+                            </label>
+                            <div class="input-group-icon-right">
+                                <input 
+                                    type="text" 
+                                    id="quizCode" 
+                                    name="quizCode"
+                                    class="input quiz-code-input-field"
+                                    placeholder="ABC123"
+                                    maxlength="6"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="quizCodeError quizCodeHint"
+                                    autocomplete="off"
+                                >
+                                <div id="codeValidIcon" class="input-valid-icon hidden">
+                                    <iconify-icon icon="mdi:check-circle" class="valid-icon-svg"></iconify-icon>
+                                </div>
+                            </div>
+                            <p id="quizCodeHint" class="input-helper-text">Le code contient 6 caractères alphanumériques</p>
+                            <p id="quizCodeError" class="error-message" role="alert"></p>
+                        </div>
+
+                        <!-- Participant Name Input -->
+                        <div class="form-group">
+                            <label for="participantName" class="form-label">
+                                Votre nom <span class="required-asterisk">*</span>
+                            </label>
+                            <div class="input-group-icon-left">
+                                <div class="input-icon-left-wrapper">
+                                    <iconify-icon icon="mdi:account-circle-outline" class="input-icon-svg"></iconify-icon>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="participantName" 
+                                    name="participantName"
+                                    class="input input-with-icon-left-field"
+                                    placeholder="Jean Dupont"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="participantNameError"
+                                    maxlength="50"
+                                >
+                            </div>
+                            <p id="participantNameError" class="error-message" role="alert"></p>
+                        </div>
+
+                        <!-- Optional Avatar Selection -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                Choisir un avatar (optionnel)
+                            </label>
+                            <div id="avatarSelection" class="avatar-options-grid">
+                                <button type="button" class="avatar-button" data-avatar="1" aria-label="Avatar 1">
+                                    <iconify-icon icon="mdi:account-cowboy-hat" class="avatar-image-icon"></iconify-icon>
+                                </button>
+                                <button type="button" class="avatar-button" data-avatar="2" aria-label="Avatar 2">
+                                    <iconify-icon icon="mdi:account-ninja" class="avatar-image-icon"></iconify-icon>
+                                </button>
+                                <button type="button" class="avatar-button" data-avatar="3" aria-label="Avatar 3">
+                                    <iconify-icon icon="mdi:account-robot" class="avatar-image-icon"></iconify-icon>
+                                </button>
+                                <button type="button" class="avatar-button" data-avatar="4" aria-label="Avatar 4">
+                                    <iconify-icon icon="mdi:account-tie" class="avatar-image-icon"></iconify-icon>
+                                </button>
+                                <button type="button" class="avatar-button" data-avatar="5" aria-label="Avatar 5">
+                                    <iconify-icon icon="mdi:account-chef" class="avatar-image-icon"></iconify-icon>
+                                </button>
+                                <button type="button" class="avatar-button" data-avatar="6" aria-label="Avatar 6">
+                                    <iconify-icon icon="mdi:account-school" class="avatar-image-icon"></iconify-icon>
+                                </button>
+                            </div>
+                            <input type="hidden" id="selectedAvatar" name="selectedAvatar" value="">
+                        </div>
+
+                        <!-- Privacy Notice -->
+                        <div class="privacy-info-notice">
+                            <iconify-icon icon="mdi:information-outline" class="info-notice-icon"></iconify-icon>
+                            <p class="notice-description">
+                                Vos réponses et votre nom seront visibles par votre enseignant et les autres participants pendant le quiz.
+                            </p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit" 
+                            class="btn btn-primary join-quiz-button"
+                            id="joinButton"
+                        >
+                            <span id="joinButtonText">Rejoindre le quiz</span>
+                            <iconify-icon icon="mdi:loading" class="loading-spinner-icon hidden" id="joinLoadingSpinner"></iconify-icon>
+                        </button>
+
+                        <!-- Help Text -->
+                        <div class="help-text-group">
+                            <p class="help-text-message">
+                                Vous n'avez pas de code ? 
+                                <a href="admin_login.html" class="help-text-link">Contactez votre enseignant</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Quick Tips (Mobile) -->
+                <div class="quick-tips-card-section">
+                    <div class="tip-info-card card">
+                        <iconify-icon icon="mdi:lightbulb-on-outline" class="tip-info-icon"></iconify-icon>
+                        <div>
+                            <h4 class="tip-info-title">Astuce</h4>
+                            <p class="tip-info-description">Assurez-vous d'avoir une connexion internet stable pour une meilleure expérience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section-container">
+            <div class="section-header-centered">
+                <h2 class="section-title-large">Comment ça marche ?</h2>
+                <p class="section-subtitle">Rejoignez un quiz en quelques étapes simples</p>
+            </div>
+
+            <div class="steps-cards-grid">
+                <!-- Step 1 -->
+                <div class="step-detail-card card">
+                    <div class="step-number-circle">
+                        <span class="step-number-text">1</span>
+                    </div>
+                    <h3 class="step-detail-title">Entrez le code</h3>
+                    <p class="step-detail-description">Saisissez le code à 6 caractères fourni par votre enseignant</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-detail-card card">
+                    <div class="step-number-circle">
+                        <span class="step-number-text">2</span>
+                    </div>
+                    <h3 class="step-detail-title">Identifiez-vous</h3>
+                    <p class="step-detail-description">Entrez votre nom et choisissez un avatar pour vous représenter</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-detail-card card">
+                    <div class="step-number-circle">
+                        <span class="step-number-text">3</span>
+                    </div>
+                    <h3 class="step-detail-title">Participez !</h3>
+                    <p class="step-detail-description">Répondez aux questions en temps réel et suivez votre classement</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section-container">
+            <div class="section-header-centered">
+                <h2 class="section-title-large">Questions fréquentes</h2>
+            </div>
+
+            <div class="accordion-items-container">
+                <details class="accordion-item-detail">
+                    <summary class="accordion-summary-content">
+                        <span>Où puis-je trouver le code du quiz ?</span>
+                        <iconify-icon icon="mdi:chevron-down" class="accordion-icon-svg"></iconify-icon>
+                    </summary>
+                    <p class="accordion-content-text">Le code du quiz est fourni par votre enseignant au début de la session. Il est généralement affiché sur l'écran de projection ou partagé via votre plateforme d'apprentissage.</p>
+                </details>
+
+                <details class="accordion-item-detail">
+                    <summary class="accordion-summary-content">
+                        <span>Puis-je rejoindre un quiz en cours ?</span>
+                        <iconify-icon icon="mdi:chevron-down" class="accordion-icon-svg"></iconify-icon>
+                    </summary>
+                    <p class="accordion-content-text">Oui, vous pouvez rejoindre un quiz même après son démarrage. Cependant, vous ne pourrez répondre qu'aux questions restantes et votre score sera calculé en conséquence.</p>
+                </details>
+
+                <details class="accordion-item-detail">
+                    <summary class="accordion-summary-content">
+                        <span>Que faire si le code ne fonctionne pas ?</span>
+                        <iconify-icon icon="mdi:chevron-down" class="accordion-icon-svg"></iconify-icon>
+                    </summary>
+                    <p class="accordion-content-text">Vérifiez que vous avez correctement saisi le code (6 caractères). Si le problème persiste, contactez votre enseignant pour confirmer que le quiz est bien actif et que le code est correct.</p>
+                </details>
+
+                <details class="accordion-item-detail">
+                    <summary class="accordion-summary-content">
+                        <span>Puis-je utiliser mon téléphone pour participer ?</span>
+                        <iconify-icon icon="mdi:chevron-down" class="accordion-icon-svg"></iconify-icon>
+                    </summary>
+                    <p class="accordion-content-text">Absolument ! Testiny est optimisé pour tous les appareils : smartphones, tablettes et ordinateurs. Assurez-vous simplement d'avoir une connexion internet stable.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content-layout">
+                <!-- Brand -->
+                <div class="footer-brand-section">
+                    <div class="footer-logo-group">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                            <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                            <circle cx="20" cy="20" r="4" fill="white"/>
+                        </svg>
+                        <span class="logo-text">Testiny</span>
+                    </div>
+                    <p class="brand-tagline">
+                        Plateforme de quiz interactifs en temps réel pour l'éducation moderne.
+                    </p>
+                    <div class="social-media-links">
+                        <a href="javascript:void(0)" class="social-link-button" aria-label="Facebook">
+                            <iconify-icon icon="mdi:facebook" class="social-icon-svg"></iconify-icon>
+                        </a>
+                        <a href="javascript:void(0)" class="social-link-button" aria-label="Twitter">
+                            <iconify-icon icon="mdi:twitter" class="social-icon-svg"></iconify-icon>
+                        </a>
+                        <a href="javascript:void(0)" class="social-link-button" aria-label="Instagram">
+                            <iconify-icon icon="mdi:instagram" class="social-icon-svg"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links-section">
+                    <h3 class="footer-section-heading">Liens rapides</h3>
+                    <ul class="footer-navigation-list">
+                        <li><a href="quiz_dashboard.html" class="footer-nav-item">Tableau de bord</a></li>
+                        <li><a href="quiz_creation.html" class="footer-nav-item">Créer un quiz</a></li>
+                        <li><a href="administrator_registration.html" class="footer-nav-item">Inscription</a></li>
+                        <li><a href="quiz_results_analytics.html" class="footer-nav-item">Résultats</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="footer-links-section">
+                    <h3 class="footer-section-heading">Support</h3>
+                    <ul class="footer-navigation-list">
+                        <li><a href="javascript:void(0)" class="footer-nav-item">Centre d'aide</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav-item">Tutoriels</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav-item">Contact</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav-item">Signaler un bug</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-legal-bar">
+                <p class="copyright-text">© 2025 Testiny. Tous droits réservés.</p>
+                <div class="footer-legal-links-list">
+                    <a href="javascript:void(0)" class="footer-legal-item">Politique de confidentialité</a>
+                    <a href="javascript:void(0)" class="footer-legal-item">Conditions d'utilisation</a>
+                    <a href="javascript:void(0)" class="footer-legal-item">RGPD</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.setAttribute('icon', 'mdi:menu');
+            } else {
+                menuIcon.setAttribute('icon', 'mdi:close');
+            }
+        });
+
+        // Mock quiz data for validation
+        const mockQuizzes = {
+            'ABC123': {
+                title: 'Quiz de Mathématiques - Algèbre',
+                host: 'Prof. Marie Dubois',
+                participants: 24,
+                questions: 15,
+                status: 'active'
+            },
+            'XYZ789': {
+                title: 'Histoire de France - Révolution',
+                host: 'Prof. Jean Martin',
+                participants: 18,
+                questions: 20,
+                status: 'active'
+            },
+            'DEF456': {
+                title: 'Sciences Physiques - Électricité',
+                host: 'Prof. Sophie Laurent',
+                participants: 31,
+                questions: 12,
+                status: 'active'
+            }
+        };
+
+        // Form elements
+        const form = document.getElementById('joinQuizForm');
+        const quizCodeInput = document.getElementById('quizCode');
+        const participantNameInput = document.getElementById('participantName');
+        const quizCodeError = document.getElementById('quizCodeError');
+        const participantNameError = document.getElementById('participantNameError');
+        const joinButton = document.getElementById('joinButton');
+        const joinButtonText = document.getElementById('joinButtonText');
+        const joinLoadingSpinner = document.getElementById('joinLoadingSpinner');
+        const codeValidIcon = document.getElementById('codeValidIcon');
+        const connectionStatus = document.getElementById('connectionStatus');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+        const statusSubtext = document.getElementById('statusSubtext');
+        const quizInfoDisplay = document.getElementById('quizInfoDisplay');
+
+        // Auto-format quiz code input
+        quizCodeInput.addEventListener('input', function(e) {
+            let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            e.target.value = value;
+
+            // Clear previous validation
+            quizCodeInput.classList.remove('input-error');
+            quizCodeError.classList.add('hidden');
+            codeValidIcon.classList.add('hidden');
+            quizInfoDisplay.classList.add('hidden');
+
+            // Validate if 6 characters
+            if (value.length === 6) {
+                validateQuizCode(value);
+            }
+        });
+
+        // Validate quiz code
+        function validateQuizCode(code) {
+            if (mockQuizzes[code]) {
+                // Valid code
+                quizCodeInput.classList.remove('input-error');
+                codeValidIcon.classList.remove('hidden');
+                displayQuizInfo(mockQuizzes[code]);
+                showConnectionStatus('success', 'Quiz trouvé !', 'Prêt à rejoindre');
+            } else {
+                // Invalid code
+                quizCodeInput.classList.add('input-error');
+                quizCodeError.textContent = 'Code invalide. Vérifiez le code fourni par votre enseignant.';
+                quizCodeError.classList.remove('hidden');
+                showConnectionStatus('error', 'Code invalide', 'Veuillez vérifier le code');
+            }
+        }
+
+        // Display quiz information
+        function displayQuizInfo(quiz) {
+            document.getElementById('quizTitle').textContent = quiz.title;
+            document.getElementById('quizHost').textContent = quiz.host;
+            document.getElementById('participantCount').textContent = quiz.participants;
+            document.getElementById('questionCount').textContent = quiz.questions;
+            quizInfoDisplay.classList.remove('hidden');
+        }
+
+        // Show connection status
+        function showConnectionStatus(type, text, subtext) {
+            connectionStatus.classList.remove('hidden');
+            statusText.textContent = text;
+            statusSubtext.textContent = subtext;
+
+            // Reset classes
+            connectionStatus.classList.remove('status-success', 'status-error', 'status-warning');
+            statusIndicator.classList.remove('status-online', 'status-offline', 'status-warning');
+
+            if (type === 'success') {
+                connectionStatus.classList.add('status-success');
+                statusIndicator.classList.add('status-online');
+            } else if (type === 'error') {
+                connectionStatus.classList.add('status-error');
+                statusIndicator.classList.add('status-offline');
+            } else if (type === 'warning') {
+                connectionStatus.classList.add('status-warning');
+                statusIndicator.classList.add('status-warning');
+            }
+        }
+
+        // Participant name validation
+        participantNameInput.addEventListener('blur', function() {
+            const name = this.value.trim();
+            if (name.length < 2) {
+                participantNameInput.classList.add('input-error');
+                participantNameError.textContent = 'Le nom doit contenir au moins 2 caractères';
+                participantNameError.classList.remove('hidden');
+            } else {
+                participantNameInput.classList.remove('input-error');
+                participantNameError.classList.add('hidden');
+            }
+        });
+
+        // Avatar selection
+        const avatarButtons = document.querySelectorAll('.avatar-button');
+        const selectedAvatarInput = document.getElementById('selectedAvatar');
+
+        avatarButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active state from all buttons
+                avatarButtons.forEach(btn => {
+                    btn.classList.remove('avatar-selected');
+                });
+
+                // Add active state to clicked button
+                this.classList.add('avatar-selected');
+
+                // Store selected avatar
+                selectedAvatarInput.value = this.dataset.avatar;
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const quizCode = quizCodeInput.value.trim();
+            const participantName = participantNameInput.value.trim();
+
+            // Validation
+            let isValid = true;
+
+            // Validate quiz code
+            if (quizCode.length !== 6) {
+                quizCodeInput.classList.add('input-error');
+                quizCodeError.textContent = 'Le code doit contenir 6 caractères';
+                quizCodeError.classList.remove('hidden');
+                isValid = false;
+            } else if (!mockQuizzes[quizCode]) {
+                quizCodeInput.classList.add('input-error');
+                quizCodeError.textContent = 'Code invalide ou quiz non disponible';
+                quizCodeError.classList.remove('hidden');
+                isValid = false;
+            }
+
+            // Validate participant name
+            if (participantName.length < 2) {
+                participantNameInput.classList.add('input-error');
+                participantNameError.textContent = 'Le nom doit contenir au moins 2 caractères';
+                participantNameError.classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show loading state
+                joinButton.disabled = true;
+                joinButtonText.textContent = 'Connexion en cours...';
+                joinLoadingSpinner.classList.remove('hidden');
+
+                showConnectionStatus('warning', 'Connexion au quiz...', 'Veuillez patienter');
+
+                // Simulate connection delay
+                setTimeout(() => {
+                    // Store participant data in sessionStorage
+                    sessionStorage.setItem('quizCode', quizCode);
+                    sessionStorage.setItem('participantName', participantName);
+                    sessionStorage.setItem('selectedAvatar', selectedAvatarInput.value || '1');
+                    sessionStorage.setItem('quizData', JSON.stringify(mockQuizzes[quizCode]));
+
+                    // Redirect to live quiz page
+                    window.location.href = 'live_quiz_participation.html';
+                }, 1500);
+            } else {
+                // Scroll to first error
+                const firstError = form.querySelector('.input-error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Auto-focus on quiz code input
+        window.addEventListener('load', function() {
+            quizCodeInput.focus();
+        });
+
+        // Handle browser back button
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                // Reset form if coming back from another page
+                form.reset();
+                quizInfoDisplay.classList.add('hidden');
+                connectionStatus.classList.add('hidden');
+                codeValidIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

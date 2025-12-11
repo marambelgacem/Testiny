@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connexion Administrateur Testiny - Accédez à votre tableau de bord quiz">
+    <title>Connexion Administrateur - Testiny</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="admin-login-body">
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="quiz_dashboard.html" class="logo-link">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                        <circle cx="20" cy="20" r="4" fill="white"/>
+                    </svg>
+                    <span class="logo-text">Testiny</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="desktop-nav-links">
+                    <a href="participant_quiz_join.html" class="nav-link">Rejoindre un Quiz</a>
+                    <a href="administrator_registration.html" class="btn btn-outline">S'inscrire Admin</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <iconify-icon icon="mdi:menu" class="mobile-menu-icon" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-nav-links hidden">
+                <a href="participant_quiz_join.html" class="mobile-nav-link">Rejoindre un Quiz</a>
+                <a href="administrator_registration.html" class="btn btn-outline mobile-nav-button">S'inscrire Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="login-main-content">
+        <div class="login-container-wrapper">
+            <div class="login-card-layout card">
+                <div class="login-header">
+                    <h1 class="login-title">Connexion Administrateur</h1>
+                    <p class="login-subtitle">Accédez à votre compte pour gérer vos quizzes.</p>
+                </div>
+                <form id="loginForm" class="login-form-layout" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Adresse e-mail</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            class="input form-input-field"
+                            placeholder="votre.email@exemple.fr"
+                            required
+                            aria-required="true"
+                            aria-describedby="emailError"
+                        >
+                        <p id="emailError" class="error-message" role="alert"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password"
+                                class="input form-input-field pr-12"
+                                placeholder="••••••••"
+                                required
+                                aria-required="true"
+                                aria-describedby="passwordError"
+                            >
+                            <button 
+                                type="button" 
+                                id="togglePassword"
+                                class="password-toggle-button"
+                                aria-label="Afficher le mot de passe"
+                            >
+                                <iconify-icon icon="mdi:eye-outline" class="password-toggle-icon" id="eyeIcon"></iconify-icon>
+                            </button>
+                        </div>
+                        <p id="passwordError" class="error-message" role="alert"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary login-submit-button" id="loginButton">
+                        <span id="loginButtonText">Se connecter</span>
+                        <iconify-icon icon="mdi:loading" class="loading-spinner-icon hidden" id="loginLoadingSpinner"></iconify-icon>
+                    </button>
+                </form>
+                <div class="registration-prompt-group">
+                    <p class="registration-prompt-text">
+                        Vous n'avez pas de compte ? 
+                        <a href="administrator_registration.html" class="registration-link-text">S'inscrire Admin</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content-layout">
+                <p class="copyright-text">© 2025 Testiny. Tous droits réservés.</p>
+                <div class="footer-legal-links-list">
+                    <a href="javascript:void(0)" class="footer-legal-item">Politique de confidentialité</a>
+                    <a href="javascript:void(0)" class="footer-legal-item">Conditions d'utilisation</a>
+                    <a href="javascript:void(0)" class="footer-legal-item">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.setAttribute('icon', 'mdi:menu');
+                } else {
+                    menuIcon.setAttribute('icon', 'mdi:close');
+                }
+            });
+        }
+
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const loginButton = document.getElementById('loginButton');
+        const loginButtonText = document.getElementById('loginButtonText');
+        const loginLoadingSpinner = document.getElementById('loginLoadingSpinner');
+        const togglePassword = document.getElementById('togglePassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        // Toggle password visibility
+        if (togglePassword) {
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+                if (type === 'text') {
+                    eyeIcon.setAttribute('icon', 'mdi:eye-off-outline');
+                } else {
+                    eyeIcon.setAttribute('icon', 'mdi:eye-outline');
+                }
+            });
+        }
+
+        // Basic email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // Validation for email and password on blur
+        if (emailInput) {
+            emailInput.addEventListener('blur', function() {
+                if (!validateEmail(emailInput.value)) {
+                    emailInput.classList.add('input-error');
+                    emailError.textContent = 'Veuillez entrer une adresse e-mail valide.';
+                    emailError.classList.remove('hidden');
+                } else {
+                    emailInput.classList.remove('input-error');
+                    emailError.classList.add('hidden');
+                }
+            });
+        }
+
+        if (passwordInput) {
+            passwordInput.addEventListener('blur', function() {
+                if (passwordInput.value.length < 6) { // Simple check, adjust as needed
+                    passwordInput.classList.add('input-error');
+                    passwordError.textContent = 'Le mot de passe doit contenir au moins 6 caractères.';
+                    passwordError.classList.remove('hidden');
+                } else {
+                    passwordInput.classList.remove('input-error');
+                    passwordError.classList.add('hidden');
+                }
+            });
+        }
+
+        // Form submission handler
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate email
+                if (!validateEmail(emailInput.value)) {
+                    emailInput.classList.add('input-error');
+                    emailError.textContent = 'Veuillez entrer une adresse e-mail valide.';
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailInput.classList.remove('input-error');
+                    emailError.classList.add('hidden');
+                }
+
+                // Validate password
+                if (passwordInput.value.length < 6) {
+                    passwordInput.classList.add('input-error');
+                    passwordError.textContent = 'Le mot de passe doit contenir au moins 6 caractères.';
+                    passwordError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    passwordInput.classList.remove('input-error');
+                    passwordError.classList.add('hidden');
+                }
+
+                if (isValid) {
+                    // Simulate login process
+                    if (loginButton) loginButton.disabled = true;
+                    if (loginButtonText) loginButtonText.textContent = 'Connexion en cours...';
+                    if (loginLoadingSpinner) loginLoadingSpinner.classList.remove('hidden');
+
+                    setTimeout(() => {
+                        // For demonstration, always redirect to quiz_dashboard.html on successful validation
+                        window.location.href = 'quiz_dashboard.html';
+                        
+                        // Reset button state (though not reached on redirect)
+                        if (loginButton) loginButton.disabled = false;
+                        if (loginButtonText) loginButtonText.textContent = 'Se connecter';
+                        if (loginLoadingSpinner) loginLoadingSpinner.classList.add('hidden');
+                    }, 1500);
+                } else {
+                    // Scroll to first error
+                    const firstError = loginForm.querySelector('.input-error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

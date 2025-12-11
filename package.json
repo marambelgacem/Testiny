@@ -1,0 +1,17 @@
+{
+  "name": "quizmaster-live",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.html",
+  "dependencies": {
+    "@dhiwise/component-tagger": "^1.0.10"
+  },
+  "scripts": {
+    
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    
+  }
+}

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Participez à un quiz en direct avec Testiny - Répondez aux questions en temps réel et suivez votre classement">
+    <title>Participation Quiz en Direct - Testiny</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  
+  </head>
+<body class="quiz-participation-body">
+    
+    <!-- Connection Status Banner -->
+    <div id="connectionStatus" class="connection-status-banner warning hidden">
+        <div class="connection-status-content">
+            <div class="status-indicator status-warning"></div>
+            <span id="connectionMessage" class="connection-message">Reconnexion en cours...</span>
+        </div>
+    </div>
+
+    <!-- Header with Quiz Info -->
+    <header class="quiz-participation-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo & Quiz Title -->
+                <div class="quiz-info-group">
+                    <a href="participant_quiz_join.html" class="logo-link">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                            <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                            <circle cx="20" cy="20" r="4" fill="white"/>
+                        </svg>
+                    </a>
+                    <div class="quiz-title-details">
+                        <h1 id="quizTitle" class="quiz-title-text">Quiz de Mathématiques</h1>
+                        <p class="quiz-code-text">Code: <span id="quizCode" class="quiz-code-value">ABC123</span></p>
+                    </div>
+                </div>
+                
+                <!-- Personal Score Display -->
+                <div class="personal-score-display">
+                    <div class="score-item">
+                        <div class="score-value-group">
+                            <iconify-icon icon="mdi:trophy-outline" class="score-icon"></iconify-icon>
+                            <span id="currentScore" class="current-score-value">0</span>
+                        </div>
+                        <p class="score-label">Points</p>
+                    </div>
+                    <div class="score-separator"></div>
+                    <div class="score-item">
+                        <div class="score-value-group">
+                            <iconify-icon icon="mdi:medal-outline" class="score-icon"></iconify-icon>
+                            <span id="currentRank" class="current-rank-value">-</span>
+                        </div>
+                        <p class="score-label">Classement</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Quiz Info -->
+            <div class="mobile-quiz-info">
+                <h1 id="quizTitleMobile" class="quiz-title-text">Quiz de Mathématiques</h1>
+                <p class="quiz-code-text">Code: <span id="quizCodeMobile" class="quiz-code-value">ABC123</span></p>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Quiz Content -->
+    <main class="main-quiz-content">
+        
+        <!-- Waiting Screen -->
+        <div id="waitingScreen" class="waiting-screen-container">
+            <div class="waiting-card">
+                <div class="waiting-icon-wrapper">
+                    <iconify-icon icon="mdi:clock-outline" class="waiting-icon"></iconify-icon>
+                </div>
+                <div class="waiting-text-group">
+                    <h2 class="waiting-title">En attente du début du quiz</h2>
+                    <p class="waiting-description">L'administrateur va bientôt lancer le quiz...</p>
+                </div>
+                <div class="connection-status-indicator">
+                    <div class="status-indicator status-online"></div>
+                    <span class="connection-status-text">Connecté</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Display Section -->
+        <div id="questionSection" class="question-display-section hidden">
+            
+            <!-- Progress & Timer Bar -->
+            <div class="question-progress-timer-bar">
+                <div class="progress-details">
+                    <div class="question-counter">
+                        <span class="question-label">Question</span>
+                        <span class="question-numbers">
+                            <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span>
+                        </span>
+                    </div>
+                    <div class="timer-display-group">
+                        <iconify-icon icon="mdi:timer-outline" class="timer-icon" id="timerIcon"></iconify-icon>
+                        <span id="timerDisplay" class="timer-value">30</span>
+                        <span class="timer-unit">sec</span>
+                    </div>
+                </div>
+                
+                <!-- Question Progress Bar -->
+                <div class="question-progress-bar-wrapper">
+                    <div id="questionProgress" class="question-progress-bar"></div>
+                </div>
+                
+                <!-- Timer Progress Bar -->
+                <div class="timer-progress-bar-wrapper">
+                    <div id="timerProgress" class="timer-progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card card">
+                <div class="question-card-content">
+                    <!-- Question Text -->
+                    <div class="question-text-container">
+                        <h2 id="questionText" class="question-text-value">
+                            Quelle est la valeur de π (pi) arrondie à deux décimales ?
+                        </h2>
+                    </div>
+
+                    <!-- Question Image (if available) -->
+                    <div id="questionImageContainer" class="question-image-container hidden">
+                        <div class="question-image-wrapper">
+                            <img id="questionImage" src="" alt="Illustration de la question" class="question-image">
+                        </div>
+                    </div>
+
+                    <!-- Answer Options -->
+                    <div id="answerOptions" class="answer-options-grid">
+                        <!-- Answer buttons will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Answer Feedback Section -->
+            <div id="feedbackSection" class="feedback-section hidden">
+                <div id="feedbackCard" class="feedback-card card">
+                    <div class="feedback-content">
+                        <div id="feedbackIcon" class="feedback-icon-wrapper"></div>
+                        <h3 id="feedbackTitle" class="feedback-title"></h3>
+                        <p id="feedbackMessage" class="feedback-message"></p>
+                        <div id="feedbackExplanation" class="feedback-explanation hidden">
+                            <p class="explanation-label">Explication :</p>
+                            <p id="explanationText" class="explanation-text"></p>
+                        </div>
+                        <div class="feedback-stats">
+                            <div class="stat-item">
+                                <p class="stat-label">Points gagnés</p>
+                                <p id="pointsEarned" class="stat-value">+100</p>
+                            </div>
+                            <div class="stat-separator"></div>
+                            <div class="stat-item">
+                                <p class="stat-label">Score total</p>
+                                <p id="totalScore" class="stat-value">100</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Reveal -->
+            <div id="leaderboardReveal" class="leaderboard-reveal-section hidden">
+                <div class="leaderboard-card card">
+                    <div class="leaderboard-header">
+                        <h3 class="leaderboard-title">🏆 Classement Actuel</h3>
+                        <p class="leaderboard-subtitle">Top 5 des participants</p>
+                    </div>
+                    
+                    <div id="leaderboardList" class="leaderboard-list">
+                        <!-- Leaderboard items will be dynamically generated -->
+                    </div>
+
+                    <div class="your-rank-summary">
+                        <div class="your-rank-details">
+                            <div class="your-rank-icon-wrapper">
+                                <span id="yourRankPosition" class="your-rank-number">6</span>
+                            </div>
+                            <div class="your-rank-text">
+                                <p class="your-label">Vous</p>
+                                <p class="your-position">Votre position</p>
+                            </div>
+                        </div>
+                        <div class="your-score-details">
+                            <p id="yourScore" class="your-score-value">450</p>
+                            <p class="your-score-label">points</p>
+                        </div>
+                    </div>
+
+                    <div class="next-question-countdown">
+                        <p class="countdown-text">Prochaine question dans <span id="nextQuestionTimer" class="countdown-value">5</span> secondes...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Completion Screen -->
+        <div id="completionScreen" class="completion-screen-container hidden">
+            <div class="completion-card card">
+                <div class="completion-header">
+                    <div class="completion-icon-wrapper">
+                        <iconify-icon icon="mdi:check-decagram-outline" class="completion-icon"></iconify-icon>
+                    </div>
+                    <div class="completion-text-group">
+                        <h2 class="completion-title">Quiz Terminé !</h2>
+                        <p class="completion-message">Félicitations pour votre participation</p>
+                    </div>
+
+                </div>
+                <!-- Final Stats -->
+                <div class="final-stats-grid">
+                    <div class="final-stat-item">
+                        <iconify-icon icon="mdi:trophy-outline" class="final-stat-icon"></iconify-icon>
+                        <p class="final-stat-label">Score Final</p>
+                        <p id="finalScore" class="final-stat-value">850</p>
+                    </div>
+                    <div class="final-stat-item">
+                        <iconify-icon icon="mdi:medal-outline" class="final-stat-icon"></iconify-icon>
+                        <p class="final-stat-label">Classement</p>
+                        <p id="finalRank" class="final-stat-value">3ème</p>
+                    </div>
+                    <div class="final-stat-item">
+                        <iconify-icon icon="mdi:check-all" class="final-stat-icon"></iconify-icon>
+                        <p class="final-stat-label">Bonnes Réponses</p>
+                        <p id="correctAnswers" class="final-stat-value">8/10</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="completion-action-buttons">
+                    <a href="quiz_results_analytics.html" class="btn btn-primary completion-button">
+                        <iconify-icon icon="mdi:chart-bar" class="button-icon"></iconify-icon>
+                        Voir les Résultats Détaillés
+                    </a>
+                    <a href="participant_quiz_join.html" class="btn btn-outline completion-button">
+                        <iconify-icon icon="mdi:reload" class="button-icon"></iconify-icon>
+                        Rejoindre un Autre Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Motivational Messages -->
+        <div id="motivationalMessage" class="motivational-message-container hidden">
+            <div class="motivational-message-content">
+                <iconify-icon icon="mdi:fire" class="motivational-icon"></iconify-icon>
+                <span id="motivationalText" class="motivational-text">Excellent travail !</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p class="copyright-text">© 2025 Testiny. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="javascript:void(0)" class="footer-link">Aide</a>
+                    <a href="javascript:void(0)" class="footer-link">Signaler un problème</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentQuizData = null;
+        // Mock Quiz Data (will be replaced by fetched data)
+        const mockQuizResponses = {
+            'ABC123': {
+                quizId: 'ABC123',
+                title: 'Quiz de Mathématiques',
+                code: 'ABC123',
+                totalQuestions: 10,
+                questions: [
+                    {
+                        id: 1,
+                        text: 'Quelle est la valeur de π (pi) arrondie à deux décimales ?',
+                        image: null,
+                        answers: [
+                            { id: 'a', text: '3.14', correct: true },
+                            { id: 'b', text: '3.41', correct: false },
+                            { id: 'c', text: '3.12', correct: false },
+                            { id: 'd', text: '3.16', correct: false }
+                        ],
+                        timeLimit: 30,
+                        points: 100,
+                        explanation: 'Pi (π) est une constante mathématique qui représente le rapport de la circonférence d\'un cercle à son diamètre. Sa valeur approximative est 3.14159...'
+                    },
+                    {
+                        id: 2,
+                        text: 'Combien font 15 × 12 ?',
+                        image: null,
+                        answers: [
+                            { id: 'a', text: '150', correct: false },
+                            { id: 'b', text: '180', correct: true },
+                            { id: 'c', text: '170', correct: false },
+                            { id: 'd', text: '160', correct: false }
+                        ],
+                        timeLimit: 30,
+                        points: 100,
+                        explanation: '15 × 12 = 180. Vous pouvez calculer cela en multipliant 15 × 10 = 150, puis en ajoutant 15 × 2 = 30.'
+                    },
+                    {
+                        id: 3,
+                        text: 'Quelle est la racine carrée de 144 ?',
+                        image: null,
+                        answers: [
+                            { id: 'a', text: '10', correct: false },
+                            { id: 'b', text: '11', correct: false },
+                            { id: 'c', text: '12', correct: true },
+                            { id: 'd', text: '13', correct: false }
+                        ],
+                        timeLimit: 30,
+                        points: 100,
+                        explanation: 'La racine carrée de 144 est 12, car 12 × 12 = 144.'
+                    }
+                ]
+            },
+            'MATH22': {
+                quizId: 'MATH22',
+                title: 'Quiz d\'Algèbre',
+                code: 'MATH22',
+                totalQuestions: 5,
+                questions: [
+                    { id: 1, text: 'Résolvez x + 5 = 10', answers: [{ id: 'a', text: '5', correct: true }], timeLimit: 20, points: 50, explanation: 'x = 10 - 5 = 5' }
+                ]
+            }
+        };
+
+        // Function to get quiz ID from URL
+        function getQuizIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('quizId');
+        }
+
+        // Function to fetch quiz data (mocked for now)
+        async function fetchQuizData(quizId) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    resolve(mockQuizResponses[quizId] || null);
+                }, 500);
+            });
+        }
+
+        // Mock Leaderboard Data
+        const mockLeaderboard = [
+            { rank: 1, name: 'Sophie Martin', score: 950, avatar: 'SM' },
+            { rank: 2, name: 'Lucas Dubois', score: 900, avatar: 'LD' },
+            { rank: 3, name: 'Emma Bernard', score: 850, avatar: 'EB' },
+            { rank: 4, name: 'Thomas Petit', score: 800, avatar: 'TP' },
+            { rank: 5, name: 'Léa Moreau', score: 750, avatar: 'LM' }
+        ];
+
+        // State Management
+        let currentQuestionIndex = 0;
+        let currentScore = 0;
+        let correctAnswersCount = 0;
+        let timerInterval = null;
+        let timeRemaining = 30;
+        let hasAnswered = false;
+        let isConnected = true;
+
+        // DOM Elements
+        const waitingScreen = document.getElementById('waitingScreen');
+        const questionSection = document.getElementById('questionSection');
+        const completionScreen = document.getElementById('completionScreen');
+        const feedbackSection = document.getElementById('feedbackSection');
+        const leaderboardReveal = document.getElementById('leaderboardReveal');
+        const connectionStatus = document.getElementById('connectionStatus');
+
+        // Initialize Quiz
+        async function initializeQuiz() {
+            const quizId = getQuizIdFromUrl();
+            if (!quizId) {
+                alert("ID du quiz manquant dans l'URL.");
+                // Optionally redirect to join page or dashboard
+                window.location.href = 'participant_quiz_join.html';
+                return;
+            }
+
+            currentQuizData = await fetchQuizData(quizId);
+
+            if (!currentQuizData) {
+                alert("Quiz introuvable ou non disponible.");
+                window.location.href = 'participant_quiz_join.html';
+                return;
+            }
+            
+            // Set quiz info
+            document.getElementById('quizTitle').textContent = currentQuizData.title;
+            document.getElementById('quizTitleMobile').textContent = currentQuizData.title;
+            document.getElementById('quizCode').textContent = currentQuizData.code;
+            document.getElementById('quizCodeMobile').textContent = currentQuizData.code;
+            document.getElementById('totalQuestions').textContent = currentQuizData.totalQuestions;
+
+            // Simulate waiting period
+            waitingScreen.classList.remove('hidden');
+            questionSection.classList.add('hidden');
+
+            setTimeout(() => {
+                waitingScreen.classList.add('hidden');
+                questionSection.classList.remove('hidden');
+                loadQuestion(0);
+            }, 2000);
+        }
+
+        // Load Question
+        function loadQuestion(index) {
+            if (index >= currentQuizData.questions.length) {
+                showCompletion();
+                return;
+            }
+
+            const question = currentQuizData.questions[index];
+            currentQuestionIndex = index;
+            hasAnswered = false;
+            timeRemaining = question.timeLimit;
+
+            // Hide feedback and leaderboard
+            feedbackSection.classList.add('hidden');
+            leaderboardReveal.classList.add('hidden');
+
+            // Update progress
+            document.getElementById('currentQuestion').textContent = index + 1;
+            const progressPercent = ((index + 1) / currentQuizData.totalQuestions) * 100;
+            document.getElementById('questionProgress').style.width = progressPercent + '%';
+
+            // Update question text
+            document.getElementById('questionText').textContent = question.text;
+
+            // Handle question image
+            const imageContainer = document.getElementById('questionImageContainer');
+            const questionImage = document.getElementById('questionImage');
+            if (question.image) {
+                questionImage.src = question.image;
+                imageContainer.classList.remove('hidden');
+            } else {
+                imageContainer.classList.add('hidden');
+            }
+
+            // Generate answer options
+            const answerOptions = document.getElementById('answerOptions');
+            answerOptions.innerHTML = '';
+            
+            const answerButtonClasses = [
+                'btn btn-primary quiz-answer-button',
+                'btn btn-accent quiz-answer-button',
+                'btn btn-success quiz-answer-button',
+                'btn btn-error quiz-answer-button'
+            ];
+            
+            question.answers.forEach((answer, idx) => {
+                const button = document.createElement('button');
+                button.className = answerButtonClasses[idx];
+                button.innerHTML = `
+                    <span class="answer-prefix">${answer.id.toUpperCase()}</span>
+                    <span class="answer-text">${answer.text}</span>
+                `;
+                button.onclick = () => submitAnswer(button, answer.id, answer.correct);
+                answerOptions.appendChild(button);
+            });
+
+            // Start timer
+            startTimer(question.timeLimit);
+        }
+
+        // Start Timer
+        function startTimer(duration) {
+            timeRemaining = duration;
+            updateTimerDisplay();
+
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    if (!hasAnswered) {
+                        submitAnswer(null, null, false);
+                    }
+                }
+            }, 1000);
+        }
+
+        // Update Timer Display
+        function updateTimerDisplay() {
+            const timerDisplay = document.getElementById('timerDisplay');
+            const timerProgress = document.getElementById('timerProgress');
+            const timerIcon = document.getElementById('timerIcon');
+            
+            timerDisplay.textContent = timeRemaining;
+            
+            const question = currentQuizData.questions[currentQuestionIndex];
+            const progressPercent = (timeRemaining / question.timeLimit) * 100;
+            timerProgress.style.width = progressPercent + '%';
+
+            // Color coding
+            if (timeRemaining <= 5) {
+                timerDisplay.classList.add('text-error');
+                timerDisplay.classList.remove('text-accent', 'text-warning');
+                timerProgress.classList.remove('bg-accent', 'bg-warning');
+                timerProgress.classList.add('bg-error');
+                timerIcon.setAttribute('icon', 'mdi:timer-alert-outline');
+                timerIcon.classList.add('text-error');
+                timerIcon.classList.remove('text-accent', 'text-warning');
+            } else if (timeRemaining <= 10) {
+                timerDisplay.classList.remove('text-error');
+                timerDisplay.classList.add('text-warning');
+                timerProgress.classList.remove('bg-accent', 'bg-error');
+                timerProgress.classList.add('bg-warning');
+                timerIcon.setAttribute('icon', 'mdi:timer-outline');
+                timerIcon.classList.add('text-warning');
+                timerIcon.classList.remove('text-accent', 'text-error');
+            } else {
+                timerDisplay.classList.remove('text-error', 'text-warning');
+                timerProgress.classList.remove('bg-warning', 'bg-error');
+                timerProgress.classList.add('bg-accent');
+                timerIcon.setAttribute('icon', 'mdi:timer-outline');
+                timerIcon.classList.add('text-accent');
+                timerIcon.classList.remove('text-warning', 'text-error');
+            }
+        }
+
+        // Submit Answer
+        function submitAnswer(selectedButton, answerId, isCorrect) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            clearInterval(timerInterval);
+
+            const question = currentQuizData.questions[currentQuestionIndex];
+            let pointsEarned = 0;
+
+            // Disable all answer buttons and highlight correct/incorrect
+            const allAnswerButtons = document.querySelectorAll('.quiz-answer-button');
+            allAnswerButtons.forEach(button => {
+                button.disabled = true;
+                if (button === selectedButton) {
+                    if (isCorrect) {
+                        button.classList.add('answer-correct');
+                    } else {
+                        button.classList.add('answer-incorrect');
+                    }
+                } else if (question.answers.find(ans => ans.id === button.querySelector('.answer-prefix').textContent.toLowerCase()).correct) {
+                    button.classList.add('answer-correct'); // Highlight correct answer even if not selected
+                }
+                button.classList.remove('btn-primary', 'btn-accent', 'btn-success', 'btn-error'); // Remove original colors
+            });
+
+            if (isCorrect) {
+                // Calculate points based on time remaining
+                const timeBonus = Math.floor((timeRemaining / question.timeLimit) * 50);
+                pointsEarned = question.points + timeBonus;
+                currentScore += pointsEarned;
+                correctAnswersCount++;
+            }
+
+            // Update score display
+            document.getElementById('currentScore').textContent = currentScore;
+
+            // Show feedback
+            showFeedback(isCorrect, pointsEarned, question.explanation);
+
+            // Update rank (mock)
+            updateRank();
+
+            // Show leaderboard after feedback
+            setTimeout(() => {
+                if (currentQuestionIndex < currentQuizData.questions.length - 1) {
+                    showLeaderboard();
+                } else {
+                    showCompletion();
+                }
+            }, 3000);
+        }
+
+        // Show Feedback
+        function showFeedback(isCorrect, points, explanation) {
+            feedbackSection.classList.remove('hidden');
+            const feedbackCard = document.getElementById('feedbackCard');
+            const feedbackIconWrapper = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+            const explanationText = document.getElementById('explanationText');
+            const pointsEarned = document.getElementById('pointsEarned');
+            const totalScore = document.getElementById('totalScore');
+
+            // Reset classes
+            feedbackCard.classList.remove('border-success', 'border-error');
+            feedbackIconWrapper.classList.remove('bg-success-100', 'bg-error-100');
+            feedbackTitle.classList.remove('text-success', 'text-error');
+
+            if (isCorrect) {
+                feedbackCard.classList.add('border-success');
+                feedbackIconWrapper.classList.add('bg-success-100');
+                feedbackIconWrapper.innerHTML = '<iconify-icon icon="mdi:check-circle" class="feedback-icon text-success"></iconify-icon>';
+                feedbackTitle.textContent = 'Bravo ! Bonne réponse ! 🎉';
+                feedbackTitle.classList.add('text-success');
+                feedbackMessage.textContent = 'Vous avez répondu correctement et rapidement !';
+                pointsEarned.textContent = '+' + points;
+                
+                // Show motivational message
+                showMotivationalMessage('Excellent travail !');
+            } else {
+                feedbackCard.classList.add('border-error');
+                feedbackIconWrapper.classList.add('bg-error-100');
+                feedbackIconWrapper.innerHTML = '<iconify-icon icon="mdi:close-circle" class="feedback-icon text-error"></iconify-icon>';
+                feedbackTitle.textContent = 'Oups ! Mauvaise réponse';
+                feedbackTitle.classList.add('text-error');
+                feedbackMessage.textContent = 'Ne vous découragez pas, continuez !';
+                pointsEarned.textContent = '+0';
+            }
+
+            totalScore.textContent = currentScore;
+
+            // Show explanation if available
+            if (explanation) {
+                explanationText.textContent = explanation;
+                feedbackExplanation.classList.remove('hidden');
+            } else {
+                feedbackExplanation.classList.add('hidden');
+            }
+
+            // Scroll to feedback
+            feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Show Motivational Message
+        function showMotivationalMessage(message) {
+            const motivationalMessage = document.getElementById('motivationalMessage');
+            const motivationalText = document.getElementById('motivationalText');
+            
+            motivationalText.textContent = message;
+            motivationalMessage.classList.remove('hidden');
+
+            setTimeout(() => {
+                motivationalMessage.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Update Rank
+        function updateRank() {
+            // Mock rank calculation
+            const rank = Math.max(1, 6 - Math.floor(currentScore / 200));
+            document.getElementById('currentRank').textContent = rank + (rank === 1 ? 'er' : 'ème');
+        }
+
+        // Show Leaderboard
+        function showLeaderboard() {
+            feedbackSection.classList.add('hidden');
+            leaderboardReveal.classList.remove('hidden');
+
+            const leaderboardList = document.getElementById('leaderboardList');
+            leaderboardList.innerHTML = '';
+
+            mockLeaderboard.forEach((player, index) => {
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item card animate-spring';
+                item.style.animationDelay = (index * 100) + 'ms';
+                
+                const medalColors = ['text-accent', 'text-secondary-400', 'text-warning'];
+                const medalColor = index < 3 ? medalColors[index] : 'text-secondary';
+                
+                item.innerHTML = `
+                    <div class="leaderboard-player-info">
+                        <div class="leaderboard-rank-icon-wrapper">
+                            <span class="leaderboard-rank-number ${medalColor}">${player.rank}</span>
+                        </div>
+                        <div class="leaderboard-player-text">
+                            <p class="leaderboard-player-name">${player.name}</p>
+                            <p class="leaderboard-player-avatar">${player.avatar}</p>
+                        </div>
+                    </div>
+                    <div class="leaderboard-score-details">
+                        <p class="leaderboard-score-value">${player.score}</p>
+                        <p class="leaderboard-score-label">points</p>
+                    </div>
+                `;
+                leaderboardList.appendChild(item);
+            });
+
+            // Update your position
+            const yourRank = Math.max(1, 6 - Math.floor(currentScore / 200));
+            document.getElementById('yourRankPosition').textContent = yourRank;
+            document.getElementById('yourScore').textContent = currentScore;
+
+            // Countdown to next question
+            let countdown = 5;
+            const nextQuestionTimer = document.getElementById('nextQuestionTimer');
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                nextQuestionTimer.textContent = countdown;
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    loadQuestion(currentQuestionIndex + 1);
+                }
+            }, 1000);
+
+            leaderboardReveal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Show Completion
+        function showCompletion() {
+            questionSection.classList.add('hidden');
+            completionScreen.classList.remove('hidden');
+
+            // Update final stats
+            document.getElementById('finalScore').textContent = currentScore;
+            const finalRank = Math.max(1, 6 - Math.floor(currentScore / 200));
+            document.getElementById('finalRank').textContent = finalRank + (finalRank === 1 ? 'er' : 'ème');
+            document.getElementById('correctAnswers').textContent = correctAnswersCount + '/' + currentQuizData.totalQuestions;
+
+            completionScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Simulate Connection Issues
+        function simulateConnectionIssue() {
+            if (Math.random() < 0.1) { // 10% chance
+                isConnected = false;
+                connectionStatus.classList.remove('hidden');
+                document.getElementById('connectionMessage').textContent = 'Reconnexion en cours...';
+                connectionStatus.classList.remove('success');
+                connectionStatus.classList.add('warning');
+
+                setTimeout(() => {
+                    isConnected = true;
+                    document.getElementById('connectionMessage').textContent = 'Connexion rétablie !';
+                    connectionStatus.classList.remove('warning');
+                    connectionStatus.classList.add('success');
+
+                    setTimeout(() => {
+                        connectionStatus.classList.add('hidden');
+                        connectionStatus.classList.remove('success');
+                        connectionStatus.classList.add('warning');
+                    }, 2000);
+                }, 3000);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeQuiz();
+
+            // Simulate occasional connection issues
+            setInterval(simulateConnectionIssue, 30000);
+        });
+
+        // Handle page visibility for timer pause
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (timerInterval) clearInterval(timerInterval);
+            } else {
+                if (!hasAnswered && timeRemaining > 0) {
+                    startTimer(timeRemaining);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

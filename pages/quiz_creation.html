@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Créez des quiz interactifs avec l'assistance IA - Testiny">
+    <title>Création de Quiz - Testiny</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  
+  </head>
+<body class="dashboard-body">
+    
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="quiz_dashboard.html" class="logo-link">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="#F59E0B"/>
+                        <circle cx="20" cy="20" r="4" fill="white"/>
+                    </svg>
+                    <span class="logo-text">Testiny</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="desktop-nav-links">
+                    <a href="quiz_dashboard.html" class="nav-link">
+                        <iconify-icon icon="mdi:view-dashboard-outline" class="w-5 h-5"></iconify-icon>
+                        <span>Tableau de bord</span>
+                    </a>
+                    <a href="quiz_results_analytics.html" class="nav-link">
+                        <iconify-icon icon="mdi:chart-bar" class="w-5 h-5"></iconify-icon>
+                        <span>Analytique</span>
+                    </a>
+                    <div class="user-menu">
+                        <button class="icon-button" aria-label="Notifications">
+                            <iconify-icon icon="mdi:bell-outline" class="icon"></iconify-icon>
+                            <span class="notification-badge"></span>
+                        </button>
+                        <button class="user-avatar-button" aria-label="Profil utilisateur">
+                            <div class="avatar-placeholder">
+                                <span class="text-sm font-semibold text-primary">AD</span>
+                            </div>
+                            <div class="user-info">
+                                <p class="user-name">Admin</p>
+                                <p class="user-role">Administrateur</p>
+                            </div>
+                            <iconify-icon icon="mdi:chevron-down" class="dropdown-icon"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <iconify-icon icon="mdi:menu" class="mobile-menu-icon"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-nav-links hidden">
+                <div class="mobile-nav-items">
+                    <a href="quiz_dashboard.html" class="mobile-nav-link">
+                        <iconify-icon icon="mdi:view-dashboard-outline" class="w-6 h-6"></iconify-icon>
+                        <span>Tableau de bord</span>
+                    </a>
+                    <a href="quiz_results_analytics.html" class="mobile-nav-link">
+                        <iconify-icon icon="mdi:chart-bar" class="w-6 h-6"></iconify-icon>
+                        <span>Analytique</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="flex items-center gap-4">
+                <a href="quiz_dashboard.html" class="back-button">
+                    <iconify-icon icon="mdi:arrow-left" class="w-6 h-6"></iconify-icon>
+                </a>
+                <h1 class="page-title">Créer un nouveau quiz</h1>
+            </div>
+            <p class="page-description">Utilisez l'assistant IA pour générer des questions intelligentes et créer des quiz engageants</p>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-info">
+                <div class="quiz-status">
+                    <div class="status-indicator status-offline"></div>
+                    <span class="status-text">Brouillon</span>
+                </div>
+                <div class="last-save-info">
+                    Dernière sauvegarde : <span class="font-medium text-text-primary">Il y a quelques secondes</span>
+                </div>
+            </div>
+            <div class="auto-save-toggle-wrapper">
+                <button id="autoSaveToggle" class="auto-save-toggle-button">
+                    <iconify-icon icon="mdi:content-save-check" class="auto-save-icon"></iconify-icon>
+                    <span>Sauvegarde auto activée</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Grid Layout -->
+        <div class="creation-grid">
+            
+            <!-- Primary Creation Workspace (Left - 2 columns) -->
+            <div class="creation-workspace">
+                
+                <!-- Quiz Metadata Card -->
+                <div class="card quiz-metadata-card">
+                    <h2 class="card-title-with-icon">
+                        <iconify-icon icon="mdi:information-outline" class="card-icon"></iconify-icon>
+                        Informations du quiz
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <!-- Quiz Title -->
+                        <div class="form-group">
+                            <label for="quizTitle" class="form-label">
+                                Titre du quiz <span class="text-error">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="quizTitle" 
+                                class="input"
+                                placeholder="Ex: Quiz de Mathématiques - Algèbre Niveau 3"
+                                required
+                            >
+                        </div>
+
+                        <!-- Quiz Description -->
+                        <div class="form-group">
+                            <label for="quizDescription" class="form-label">
+                                Description
+                            </label>
+                            <textarea 
+                                id="quizDescription" 
+                                rows="3"
+                                class="input resize-none"
+                                placeholder="Décrivez le contenu et les objectifs de ce quiz..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Settings Grid -->
+                        <div class="settings-grid">
+                            <!-- Duration -->
+                            <div class="form-group">
+                                <label for="quizDuration" class="form-label">
+                                    Durée totale (minutes)
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="quizDuration" 
+                                    class="input"
+                                    placeholder="30"
+                                    min="1"
+                                    max="180"
+                                >
+                            </div>
+
+                            <!-- Difficulty Level -->
+                            <div class="form-group">
+                                <label for="difficultyLevel" class="form-label">
+                                    Niveau de difficulté
+                                </label>
+                                <select id="difficultyLevel" class="input">
+                                    <option value="">Sélectionner</option>
+                                    <option value="beginner">Débutant</option>
+                                    <option value="intermediate">Intermédiaire</option>
+                                    <option value="advanced">Avancé</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="form-group">
+                                <label for="quizCategory" class="form-label">
+                                    Catégorie
+                                </label>
+                                <select id="quizCategory" class="input">
+                                    <option value="">Sélectionner</option>
+                                    <option value="mathematics">Mathématiques</option>
+                                    <option value="science">Sciences</option>
+                                    <option value="history">Histoire</option>
+                                    <option value="geography">Géographie</option>
+                                    <option value="language">Langues</option>
+                                    <option value="technology">Technologie</option>
+                                    <option value="arts">Arts</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+
+                            <!-- Target Audience -->
+                            <div class="form-group">
+                                <label for="targetAudience" class="form-label">
+                                    Public cible
+                                </label>
+                                <select id="targetAudience" class="input">
+                                    <option value="">Sélectionner</option>
+                                    <option value="primary">Primaire</option>
+                                    <option value="middle">Collège</option>
+                                    <option value="high">Lycée</option>
+                                    <option value="university">Université</option>
+                                    <option value="professional">Professionnel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Settings Toggles -->
+                        <div class="toggle-settings-group">
+                            <div class="toggle-item">
+                                <label for="shuffleQuestions" class="toggle-label">
+                                    Mélanger les questions
+                                </label>
+                                <input 
+                                    type="checkbox" 
+                                    id="shuffleQuestions"
+                                    class="toggle-checkbox"
+                                >
+                            </div>
+                            <div class="toggle-item">
+                                <label for="showCorrectAnswers" class="toggle-label">
+                                    Afficher les réponses correctes après le quiz
+                                </label>
+                                <input 
+                                    type="checkbox" 
+                                    id="showCorrectAnswers"
+                                    class="toggle-checkbox"
+                                    checked
+                                >
+                            </div>
+                            <div class="toggle-item">
+                                <label for="allowRetake" class="toggle-label">
+                                    Autoriser les tentatives multiples
+                                </label>
+                                <input 
+                                    type="checkbox" 
+                                    id="allowRetake"
+                                    class="toggle-checkbox"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Questions Section -->
+                <div class="card questions-section">
+                    <div class="card-header">
+                        <h2 class="card-title-with-icon">
+                            <iconify-icon icon="mdi:help-circle-outline" class="card-icon"></iconify-icon>
+                            Questions (<span id="questionCount">0</span>)
+                        </h2>
+                    </div>
+
+                    <!-- Questions Container -->
+                    <div id="questionsContainer" class="questions-list">
+                        <!-- Empty State -->
+                        <div id="emptyState" class="empty-state">
+                            <div class="empty-state-icon-wrapper">
+                                <iconify-icon icon="mdi:lightbulb-on-outline" class="empty-state-icon"></iconify-icon>
+                            </div>
+                            <h3 class="empty-state-title">Aucune question ajoutée</h3>
+                            <p class="empty-state-description">Commencez par ajouter votre première question ou utilisez l'assistant IA</p>
+                            <button class="btn btn-outline" onclick="document.getElementById('addQuestionBtn').click()">
+                                Créer une question
+                            </button>
+                        </div>
+                    </div>
+                    <div class="add-question-section">
+                        <button id="addQuestionBtn" class="btn btn-primary btn-with-icon">
+                            <iconify-icon icon="mdi:plus" class="icon"></iconify-icon>
+                            <span>Ajouter une question</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Assistant Panel (Right - 1 column) -->
+            <div class="ai-assistant-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title-with-icon">
+                            <iconify-icon icon="mdi:robot-happy-outline" class="card-icon"></iconify-icon>
+                            Assistant IA
+                        </h2>
+                        <button id="toggleAIPanel" class="icon-button" aria-label="Toggle AI Panel">
+                            <iconify-icon icon="mdi:chevron-up" class="icon"></iconify-icon>
+                        </button>
+                    </div>
+
+                    <div id="aiPanelContent" class="ai-panel-content">
+                        <!-- AI Suggestions -->
+                        <div class="ai-suggestions">
+                            <div class="ai-suggestions-header">
+                                <iconify-icon icon="mdi:lightbulb-on-outline" class="ai-suggestions-icon"></iconify-icon>
+                                <div class="ai-suggestions-text">
+                                    <h3 class="ai-suggestions-title">Suggestions intelligentes</h3>
+                                    <p class="ai-suggestions-description">L'IA peut vous aider à générer des questions basées sur votre sujet</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-full text-sm" id="generateQuestionsBtn">
+                                Générer des questions
+                            </button>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h3 class="quick-actions-title">Actions rapides</h3>
+                            <div class="quick-actions-grid">
+                                <button class="quick-action-button">
+                                    <iconify-icon icon="mdi:pencil-outline" class="quick-action-icon"></iconify-icon>
+                                    <div>
+                                        <div class="quick-action-text">Optimiser les questions</div>
+                                        <div class="quick-action-description">Améliorer la clarté et la structure</div>
+                                    </div>
+                                </button>
+                                <button class="quick-action-button">
+                                    <iconify-icon icon="mdi:check-decagram-outline" class="quick-action-icon"></iconify-icon>
+                                    <div>
+                                        <div class="quick-action-text">Vérifier la cohérence</div>
+                                        <div class="quick-action-description">Analyser la difficulté et l'équilibre</div>
+                                    </div>
+                                </button>
+                                <button class="quick-action-button">
+                                    <iconify-icon icon="mdi:translate" class="quick-action-icon"></iconify-icon>
+                                    <div>
+                                        <div class="quick-action-text">Traduire le quiz</div>
+                                        <div class="quick-action-description">Adapter à d'autres langues</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- AI Chat Interface -->
+                        <div class="ai-chat-interface">
+                            <h3 class="ai-chat-title">Discuter avec l'IA</h3>
+                            <div id="aiChatMessages" class="ai-chat-messages">
+                                <div class="ai-message-bubble">
+                                    <div class="ai-avatar-wrapper">
+                                        <iconify-icon icon="mdi:robot" class="ai-avatar"></iconify-icon>
+                                    </div>
+                                    <div class="ai-message-content">
+                                        <p class="ai-message-paragraph">Bonjour ! Je suis votre assistant IA. Comment puis-je vous aider à créer un quiz exceptionnel aujourd'hui ?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-chat-input-area">
+                                <input 
+                                    type="text" 
+                                    id="aiChatInput"
+                                    class="input chat-input-field"
+                                    placeholder="Posez une question à l'IA..."
+                                >
+                                <button class="send-message-button" id="sendAIMessage">
+                                    <iconify-icon icon="mdi:send" class="send-message-icon"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Best Practices Tips -->
+                        <div class="ai-tips-card">
+                            <div class="ai-tips-header">
+                                <iconify-icon icon="mdi:lightbulb-on-outline" class="ai-tips-icon"></iconify-icon>
+                                <h3 class="ai-tips-title">Conseil du jour</h3>
+                            </div>
+                            <p class="ai-tips-text">
+                                Variez les types de questions (QCM, vrai/faux, réponse courte) pour maintenir l'engagement des participants tout au long du quiz.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Action Toolbar -->
+    <div class="floating-action-toolbar">
+        <button id="previewQuizBtn" class="btn btn-secondary btn-with-icon">
+            <iconify-icon icon="mdi:eye-outline" class="icon"></iconify-icon>
+            <span class="hidden sm:inline">Prévisualiser</span>
+        </button>
+        <button id="saveDraftBtn" class="btn btn-primary btn-with-icon">
+            <iconify-icon icon="mdi:content-save-outline" class="icon"></iconify-icon>
+            <span class="hidden sm:inline">Sauvegarder</span>
+        </button>
+        <button id="publishQuizBtn" class="btn btn-accent btn-with-icon">
+            <iconify-icon icon="mdi:send-outline" class="icon"></iconify-icon>
+            <span class="hidden sm:inline">Publier</span>
+        </button>
+    </div>
+
+    <!-- Question Card Template (Hidden) -->
+    <template id="questionCardTemplate">
+        <div class="question-card card" data-question-id="">
+            <div class="card-header">
+                <div class="card-title-with-icon">
+                    <iconify-icon icon="mdi:pencil-box-outline" class="card-icon"></iconify-icon>
+                    <h3 class="card-title">
+                        Question <span class="question-number">1</span>
+                    </h3>
+                </div>
+                <div class="card-actions">
+                    <button class="icon-button duplicate-question" title="Dupliquer">
+                        <iconify-icon icon="mdi:content-copy" class="icon"></iconify-icon>
+                    </button>
+                    <button class="icon-button delete-question" title="Supprimer">
+                        <iconify-icon icon="mdi:trash-can-outline" class="icon"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body form-grid">
+                <!-- Question Type -->
+                <div class="form-group">
+                    <label class="form-label">Type de question</label>
+                    <select class="input question-type">
+                        <option value="multiple-choice">Choix multiple (QCM)</option>
+                        <option value="true-false">Vrai/Faux</option>
+                        <option value="short-answer">Réponse courte</option>
+                    </select>
+                </div>
+
+                <!-- Question Text -->
+                <div class="form-group">
+                    <label class="form-label">
+                        Texte de la question <span class="text-error">*</span>
+                    </label>
+                    <textarea 
+                        class="input resize-none question-text"
+                        rows="2"
+                        placeholder="Entrez votre question ici..."
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Media Upload -->
+                <div class="form-group">
+                    <label class="form-label">Média (optionnel)</label>
+                    <div class="file-upload-area">
+                        <input type="file" class="hidden question-media" accept="image/*,video/*">
+                        <iconify-icon icon="mdi:upload" class="file-upload-icon"></iconify-icon>
+                        <p class="file-upload-text">Cliquez pour télécharger une image ou vidéo</p>
+                    </div>
+                </div>
+
+                <!-- Answer Options -->
+                <div class="answers-container form-group">
+                    <label class="form-label">Options de réponse</label>
+                    <div class="answer-options-list">
+                        <!-- Answer options will be dynamically added -->
+                    </div>
+                    <button class="btn btn-ghost btn-sm mt-2 add-answer-option">
+                        <iconify-icon icon="mdi:plus-circle-outline" class="icon"></iconify-icon>
+                        Ajouter une option
+                    </button>
+                </div>
+
+                <!-- Question Settings -->
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Temps limite (secondes)</label>
+                        <input 
+                            type="number" 
+                            class="input question-time"
+                            placeholder="30"
+                            min="5"
+                            max="300"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Points</label>
+                        <input 
+                            type="number" 
+                            class="input question-points"
+                            placeholder="10"
+                            min="1"
+                            max="100"
+                        >
+                    </div>
+                </div>
+
+                <!-- Explanation -->
+                <div class="form-group">
+                    <label class="form-label">Explication (optionnel)</label>
+                    <textarea 
+                        class="input resize-none question-explanation"
+                        rows="2"
+                        placeholder="Expliquez pourquoi cette réponse est correcte..."
+                    ></textarea>
+                </div>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- Answer Option Template (Hidden) -->
+    <template id="answerOptionTemplate">
+        <div class="answer-option">
+            <input 
+                type="radio" 
+                name="correct-answer"
+                class="toggle-checkbox-radio"
+                title="Marquer comme réponse correcte"
+            >
+            <input 
+                type="text" 
+                class="input flex-1 answer-text"
+                placeholder="Entrez une option de réponse..."
+            >
+            <button class="icon-button remove-answer" title="Supprimer cette option">
+                <iconify-icon icon="mdi:close" class="icon"></iconify-icon>
+            </button>
+        </div>
+    </template>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="modal-icon-wrapper">
+                    <iconify-icon icon="mdi:check-circle-outline" class="modal-success-icon"></iconify-icon>
+                </div>
+                <h3 class="modal-title">Quiz publié avec succès !</h3>
+                <p class="modal-description">
+                    Votre quiz est maintenant disponible. Les participants peuvent le rejoindre avec le code : <span class="font-bold text-primary">ABC123</span>
+                </p>
+                <div class="modal-actions">
+                    <button onclick="window.location.href='quiz_dashboard.html'" class="btn btn-outline flex-1">
+                        Retour au tableau de bord
+                    </button>
+                    <button onclick="window.location.href='live_quiz_participation.html?quizId=' + currentQuizId" class="btn btn-primary flex-1">
+                        Lancer le quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Prévisualisation du quiz</h3>
+                <button id="closePreviewModal" class="modal-close-button">
+                    <iconify-icon icon="mdi:close" class="modal-close-icon"></iconify-icon>
+                </button>
+            </div>
+            <div id="previewContent" class="modal-body quiz-preview-content">
+                <!-- Preview content will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // AI Panel toggle for mobile
+        const toggleAIPanel = document.getElementById('toggleAIPanel');
+        const aiPanelContent = document.getElementById('aiPanelContent');
+        
+        if (toggleAIPanel) {
+            toggleAIPanel.addEventListener('click', () => {
+                aiPanelContent.classList.toggle('hidden');
+                const icon = toggleAIPanel.querySelector('iconify-icon');
+                if (aiPanelContent.classList.contains('hidden')) {
+                    icon.setAttribute('icon', 'mdi:chevron-down');
+                } else {
+                    icon.setAttribute('icon', 'mdi:chevron-up');
+                }
+            });
+        }
+
+        // Question management
+        let questionCounter = 0;
+        const questionsContainer = document.getElementById('questionsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const questionCountDisplay = document.getElementById('questionCount');
+        const addQuestionBtn = document.getElementById('addQuestionBtn');
+        const questionCardTemplate = document.getElementById('questionCardTemplate');
+        const answerOptionTemplate = document.getElementById('answerOptionTemplate');
+        let currentQuizId = null; // To store the generated quiz ID
+
+        function updateQuestionCount() {
+            const questions = questionsContainer.querySelectorAll('.question-card');
+            questionCountDisplay.textContent = questions.length;
+            
+            if (questions.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Update question numbers
+            questions.forEach((card, index) => {
+                card.querySelector('.question-number').textContent = index + 1;
+            });
+        }
+
+        function createAnswerOption(questionCard) {
+            const answerOption = answerOptionTemplate.content.cloneNode(true);
+            const answerDiv = answerOption.querySelector('.answer-option');
+            
+            // Remove answer option
+            answerDiv.querySelector('.remove-answer').addEventListener('click', function() {
+                answerDiv.remove();
+            });
+
+            return answerOption;
+        }
+
+        function addQuestion() {
+            questionCounter++;
+            const questionCard = questionCardTemplate.content.cloneNode(true);
+            const cardElement = questionCard.querySelector('.question-card');
+            
+            cardElement.dataset.questionId = `question-${questionCounter}`;
+            
+            // Add initial answer options
+            const answerOptionsContainer = cardElement.querySelector('.answer-options-list');
+            for (let i = 0; i < 4; i++) {
+                answerOptionsContainer.appendChild(createAnswerOption(cardElement));
+            }
+
+            // Add answer option button
+            cardElement.querySelector('.add-answer-option').addEventListener('click', function() {
+                answerOptionsContainer.appendChild(createAnswerOption(cardElement));
+            });
+
+            // Delete question
+            cardElement.querySelector('.delete-question').addEventListener('click', function() {
+                if (confirm('Êtes-vous sûr de vouloir supprimer cette question ?')) {
+                    cardElement.remove();
+                    updateQuestionCount();
+                }
+            });
+
+            // Duplicate question
+            cardElement.querySelector('.duplicate-question').addEventListener('click', function() {
+                const clone = cardElement.cloneNode(true);
+                questionCounter++;
+                clone.dataset.questionId = `question-${questionCounter}`;
+                cardElement.after(clone);
+                updateQuestionCount();
+            });
+
+            // Question type change
+            cardElement.querySelector('.question-type').addEventListener('change', function() {
+                const answersContainer = cardElement.querySelector('.answers-container');
+                if (this.value === 'true-false') {
+                    answersContainer.style.display = 'none';
+                } else if (this.value === 'short-answer') {
+                    answersContainer.style.display = 'none';
+                } else {
+                    answersContainer.style.display = 'block';
+                }
+            });
+
+            questionsContainer.appendChild(questionCard);
+            updateQuestionCount();
+
+            // Scroll to new question
+            setTimeout(() => {
+                cardElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        // Update the onclick for the empty state button
+        document.querySelector('#emptyState .btn-outline').onclick = addQuestion;
+
+        // New event listener for the main add question button
+        if (addQuestionBtn) {
+            addQuestionBtn.addEventListener('click', addQuestion);
+        }
+
+        // AI Chat functionality
+        const aiChatInput = document.getElementById('aiChatInput');
+        const sendAIMessage = document.getElementById('sendAIMessage');
+        const aiChatMessages = document.getElementById('aiChatMessages');
+
+        function addAIMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'ai-message-bubble ' + (isUser ? 'user-message' : 'ai-message');
+            
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="user-message-content">
+                        <p class="user-message-paragraph">${message}</p>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="ai-avatar-wrapper">
+                        <iconify-icon icon="mdi:robot" class="ai-avatar"></iconify-icon>
+                    </div>
+                    <div class="ai-message-content">
+                        <p class="ai-message-paragraph">${message}</p>
+                    </div>
+                `;
+            }
+            
+            aiChatMessages.appendChild(messageDiv);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        }
+
+        sendAIMessage.addEventListener('click', () => {
+            const message = aiChatInput.value.trim();
+            if (message) {
+                addAIMessage(message, true);
+                aiChatInput.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    addAIMessage('Je comprends votre demande. Laissez-moi vous aider à créer des questions pertinentes pour votre quiz. Pouvez-vous me donner plus de détails sur le sujet ?');
+                }, 1000);
+            }
+        });
+
+        aiChatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendAIMessage.click();
+            }
+        });
+
+        // Generate questions with AI
+        const generateQuestionsBtn = document.getElementById('generateQuestionsBtn');
+        generateQuestionsBtn.addEventListener('click', () => {
+            const quizTitle = document.getElementById('quizTitle').value;
+            if (!quizTitle) {
+                alert('Veuillez d\'abord entrer un titre pour votre quiz');
+                document.getElementById('quizTitle').focus();
+                return;
+            }
+            
+            addAIMessage(`Générer 5 questions sur le sujet : "${quizTitle}"`, true);
+            
+            setTimeout(() => {
+                addAIMessage('Excellent ! Je vais générer 5 questions pertinentes pour votre quiz. Cela prendra quelques secondes...');
+                
+                setTimeout(() => {
+                    for (let i = 0; i < 3; i++) {
+                        addQuestion();
+                    }
+                    addAIMessage('J\'ai ajouté 3 questions à votre quiz. Vous pouvez les modifier selon vos besoins. Souhaitez-vous que je génère plus de questions ?');
+                }, 2000);
+            }, 1000);
+        });
+
+        // Preview functionality
+        const previewQuizBtn = document.getElementById('previewQuizBtn');
+        const previewModal = document.getElementById('previewModal');
+        const closePreviewModal = document.getElementById('closePreviewModal');
+        const previewContent = document.getElementById('previewContent');
+
+        previewQuizBtn.addEventListener('click', () => {
+            const quizTitle = document.getElementById('quizTitle').value || 'Quiz sans titre';
+            const questions = questionsContainer.querySelectorAll('.question-card');
+            
+            let previewHTML = `
+                <div class="quiz-preview-header">
+                    <h4 class="quiz-preview-title">${quizTitle}</h4>
+                    <p class="quiz-preview-question-count">${questions.length} question(s)</p>
+                </div>
+            `;
+            
+            questions.forEach((card, index) => {
+                const questionText = card.querySelector('.question-text').value || 'Question sans texte';
+                previewHTML += `
+                    <div class="card quiz-preview-question-card">
+                        <h5 class="quiz-preview-question-number">Question ${index + 1}</h5>
+                        <p class="quiz-preview-question-text">${questionText}</p>
+                        <div class="quiz-preview-answers-list">
+                            ${Array.from(card.querySelectorAll('.answer-text')).map((input, i) => {
+                                const text = input.value || `Option ${i + 1}`;
+                                return `<div class="quiz-preview-answer-option">${text}</div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            previewContent.innerHTML = previewHTML;
+            previewModal.classList.remove('hidden');
+        });
+
+        closePreviewModal.addEventListener('click', () => {
+            previewModal.classList.add('hidden');
+        });
+
+        // Save draft
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        saveDraftBtn.addEventListener('click', () => {
+            const quizTitle = document.getElementById('quizTitle').value;
+            if (!quizTitle) {
+                alert('Veuillez entrer un titre pour votre quiz');
+                return;
+            }
+            
+            // Simulate save
+            saveDraftBtn.innerHTML = '<iconify-icon icon="mdi:loading" class="icon animate-spin"></iconify-icon><span class="hidden sm:inline">Chargement...</span>';
+            
+            setTimeout(() => {
+                saveDraftBtn.innerHTML = `
+                    <iconify-icon icon="mdi:check" class="icon"></iconify-icon>
+                    <span class="hidden sm:inline">Sauvegardé</span>
+                `;
+                
+                setTimeout(() => {
+                    saveDraftBtn.innerHTML = `
+                        <iconify-icon icon="mdi:content-save-outline" class="icon"></iconify-icon>
+                        <span class="hidden sm:inline">Sauvegarder</span>
+                    `;
+                }, 2000);
+            }, 1000);
+        });
+
+        // Publish quiz
+        const publishQuizBtn = document.getElementById('publishQuizBtn');
+        const successModal = document.getElementById('successModal');
+        const successModalQuizCode = successModal.querySelector('.font-bold.text-primary');
+
+        // Function to generate a random quiz ID
+        function generateQuizId() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        publishQuizBtn.addEventListener('click', () => {
+            const quizTitle = document.getElementById('quizTitle').value;
+            const questions = questionsContainer.querySelectorAll('.question-card');
+            
+            if (!quizTitle) {
+                alert('Veuillez entrer un titre pour votre quiz');
+                document.getElementById('quizTitle').focus();
+                return;
+            }
+            
+            if (questions.length === 0) {
+                alert('Veuillez ajouter au moins une question à votre quiz');
+                return;
+            }
+            
+            // Validate questions
+            let isValid = true;
+            questions.forEach(card => {
+                const questionText = card.querySelector('.question-text').value;
+                if (!questionText.trim()) {
+                    isValid = false;
+                }
+            });
+            
+            if (!isValid) {
+                alert('Veuillez remplir toutes les questions avant de publier');
+                return;
+            }
+            
+            currentQuizId = generateQuizId();
+            successModalQuizCode.textContent = currentQuizId;
+            successModal.classList.remove('hidden');
+        });
+
+        // Auto-save simulation
+        let autoSaveEnabled = true;
+        const autoSaveToggle = document.getElementById('autoSaveToggle');
+        
+        autoSaveToggle.addEventListener('click', () => {
+            autoSaveEnabled = !autoSaveEnabled;
+            if (autoSaveEnabled) {
+                autoSaveToggle.innerHTML = `
+                    <iconify-icon icon="mdi:content-save-check" class="icon"></iconify-icon>
+                    <span>Sauvegarde auto activée</span>
+                `;
+            } else {
+                autoSaveToggle.innerHTML = `
+                    <iconify-icon icon="mdi:content-save-off" class="icon"></iconify-icon>
+                    <span>Sauvegarde auto désactivée</span>
+                `;
+            }
+        });
+
+        // Initialize with one question for demo
+        setTimeout(() => {
+            addQuestion();
+        }, 500);
+    </script>
+</body>
+</html>
